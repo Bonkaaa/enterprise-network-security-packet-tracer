@@ -59,20 +59,3 @@ write memory
 2. Mở **`WEB-Server`** (`192.168.50.12`) → tab **Services → HTTP** → sửa `index.html` có tiêu đề `"HE THONG MANG NOI BO - NHOM 8"`.
 3. Đổi `hostname AccessSW1-Nhom8` và `hostname AccessSW2-Nhom8` đồng bộ giữa CLI và file trong `Configs/`.
 4. Bấm **Save** thành `NETWORK_NHOM8_v2_Security.pkt`, đồng bộ lại các file trong `Configs/` rồi đẩy lên GitHub/Drive để TV3 chạy nghiệm thu đợt 2 (lúc đó toàn bộ T01–T13 và Simulation Mode dấu X đỏ sẽ PASS 100%).
-
----
-
-## 3. Mẫu tin nhắn ngắn gửi vào nhóm Zalo (Copy gửi luôn)
-
-> Chào mọi người, mình (TV3) vừa chạy kiểm thử đợt 1 xong trên `NETWORK_NHOM8_v1_Core.pkt` và đã push bộ 32 ảnh minh chứng + bảng kết quả lên nhánh `feat/tv3-qa-docs` (Fork).
->
-> **Kết quả kiểm tra nhanh bản v1:**
-> - **Đã PASS (5/11):** Ping cùng VLAN (T01), SSH IT/Mgmt (T08), chặn SSH/Telnet trái phép (T09), Ping Internet `8.8.8.8` + NAT/PAT trên EdgeRouter (T10), chặn Attacker ra Internet (T11). Phần hạ tầng Core + NAT của TV1 chạy rất ổn.
-> - **Đang FAIL cần TV2 xử lý trong bản v2 (6/11):**
->   1. `HR-ACL`, `FIN-ACL`, `BLOCK-ATTACKER` đã viết trên `CoreSW-Nhom8` nhưng **chưa gắn `ip access-group` vào `Vlan10`, `Vlan20`, `Vlan99`** nên HR↔Finance và Attacker→Server vẫn ping thông.
->   2. `FIN-ACL` chưa có dòng chặn `Finance → IT` (nhóm chốt lại là chặn theo đề cương nhé).
->   3. VLAN 99 cần gắn thêm chiều `out` để chặn luôn chiều Nội bộ → Attacker.
->   4. DNS Server đang OFF và trang HTTP vẫn là trang mặc định của Cisco.
->   5. Ngoài ra trước khi nộp nhớ dọn dòng *"Dự án ăn cắp"* trong file `Thiết kế mạng nhóm 8.pdf` và file PDF tiếng Anh gốc trong repo nhé.
->
-> Mình đã ghi sẵn bộ lệnh sửa chuẩn cho TV2 trong file `docs/QA_ISSUES_FOR_TV1_TV2.md` — TV2 copy-paste vài phút là xong bản `v2`, gửi lại để mình chạy nốt Simulation Mode (dấu X đỏ) và chốt `NETWORK_NHOM8_FINAL.pkt` nhé!
