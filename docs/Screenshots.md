@@ -1,36 +1,73 @@
-NETWORK DIAGRAM
-<img width="1879" height="660" alt="Screenshot 2026-02-04 114304" src="https://github.com/user-attachments/assets/4f38cfab-5e35-4f98-89cc-7827d07bf5cf" />
+# BỘ ẢNH MINH CHỨNG CẤU HÌNH & KIỂM THỬ — NHÓM 8 (ĐỢT 1: `NETWORK_NHOM8_v1_Core.pkt`)
 
-EXTENDED AND STANDARD ACLS
-<img width="773" height="361" alt="Screenshot 2026-03-24 090341" src="https://github.com/user-attachments/assets/11d44838-423b-4a38-9b0e-9d81fd88053a" />
+Toàn bộ ảnh dưới đây được chụp trực tiếp trên **Cisco Packet Tracer 9.0.1** (ngày 30/11/2026) từ file `NETWORK_NHOM8_v1_Core.pkt` và lưu tại thư mục [`docs/evidence/`](evidence/). Chi tiết phân tích PASS/FAIL xem tại [`docs/TEST_MATRIX_NHOM8.md`](TEST_MATRIX_NHOM8.md) và danh sách lỗi cần TV2 khắc phục ở bản `v2` xem tại [`docs/QA_ISSUES_FOR_TV1_TV2.md`](QA_ISSUES_FOR_TV1_TV2.md).
 
-ACCESS-SWITCH 1 CONFIGURATION
-<img width="916" height="315" alt="Screenshot 2026-03-24 090758" src="https://github.com/user-attachments/assets/614a8246-8e3c-4306-bca7-04564d92ac83" />
+---
 
-ACCESS-SWITCH 2 CONFIGURATION
-<img width="948" height="331" alt="Screenshot 2026-03-24 090933" src="https://github.com/user-attachments/assets/a2cd0046-1618-4929-ab14-cd432f07dc2e" />
+## 1. Kiến trúc mạng & Baseline cấu hình thiết bị
 
-CORE SWITCH CONFIGURATION
-<img width="1001" height="419" alt="Screenshot 2026-02-04 130403" src="https://github.com/user-attachments/assets/907a25c9-1978-427e-8e5e-1a0f1ae4ebb9" />
+### 1.1. Sơ đồ Topology tổng thể (3 tầng: Edge/ISP — Core — Access)
+![Topology tổng thể Nhóm 8](evidence/Hinh4.01_Topology_TongThe.png)
 
-TRUNK CONFIGURATION
-<img width="748" height="434" alt="Screenshot 2026-02-04 120843" src="https://github.com/user-attachments/assets/b76bfe79-afb5-4b91-b04d-70b8eb26597b" />
+### 1.2. Bảng VLAN, cổng Trunk 802.1Q, Interface & Định tuyến trên `CoreSW-Nhom8`
+![Bảng VLAN trên CoreSW-Nhom8](evidence/Hinh4.02_CoreSW_VLAN.png)
+![Cổng Trunk 802.1Q trên CoreSW-Nhom8](evidence/Hinh4.02a_CoreSW_Trunk.png)
+![Trạng thái các giao diện trên CoreSW-Nhom8](evidence/Hinh4.02_CoreSW_Interface_Baseline.png)
+![Bảng định tuyến trên CoreSW-Nhom8](evidence/Hinh4.02b_CoreSW_Route.png)
 
-SSH CONFIGURATION
-<img width="607" height="340" alt="Screenshot 2026-01-21 111151" src="https://github.com/user-attachments/assets/4da482a0-8ec7-44ed-9271-6d0f4a8fba4a" />
+### 1.3. Địa chỉ IP thực tế trên các máy trạm mẫu
+![IPConfig HR-PC1](evidence/Hinh4.02_HR-PC1_IPConfig.png)
+![IPConfig HR-PC2](evidence/Hinh4.02_HR-PC2_IPConfig.png)
+![IPConfig IT-PC1](evidence/Hinh4.02_IT-PC1_IPConfig.png)
 
-HR TO FINANCE BLOCKED
-<img width="677" height="309" alt="Screenshot 2026-02-04 132425" src="https://github.com/user-attachments/assets/a2fed912-17e4-4dde-b310-49246e771cb0" />
+### 1.4. Danh sách ACL khai báo & bằng chứng SVI chưa gắn `ip access-group` (BUG-01)
+![Danh sách ACL trên CoreSW-Nhom8](evidence/Hinh4.03_CoreSW_ACL.png)
+![SVI trên CoreSW-Nhom8 chưa gắn ip access-group](evidence/Hinh4.03b_CoreSW_SVI_No_ACL_Bound.png)
 
-HR TO IT ALLOWED
-<img width="594" height="299" alt="Screenshot 2026-02-04 132454" src="https://github.com/user-attachments/assets/9bedbc78-7946-43d0-bbb3-124562be21ae" />
+---
 
-FINANCE TO HR BLOCKED
-<img width="600" height="240" alt="Screenshot 2026-02-05 050951" src="https://github.com/user-attachments/assets/2de43c45-9f8e-41d8-bafb-192b23f01f9c" />
+## 2. Kết quả kiểm thử từng kịch bản (T01 – T11)
 
-FINANCE TO MANAGEMENT ALLOWED
-<img width="619" height="257" alt="Screenshot 2026-02-05 051022" src="https://github.com/user-attachments/assets/1b3083ad-2a2f-4b51-9c8e-22c417732ff0" />
+### T01 — Kết nối cùng VLAN HR (`HR-PC1` → `HR-PC2`) — **PASS**
+![T01 Ping cùng VLAN HR](evidence/Hinh4.04_T01_Ping_CungVLAN.png)
 
-ATTACKER BLOCKED FROM HAVING ACCESS TO ALL VLANS
-<img width="623" height="668" alt="Screenshot 2026-02-05 051258" src="https://github.com/user-attachments/assets/c1911bc9-495b-4371-83cd-4d4f685ffa86" />
+### T02 — Kiểm thử chặn HR → Finance (`HR-PC1` → `FIN-PC1`) — **FAIL (do BUG-01)**
+![T02 HR ping Finance bị lọt do chưa gắn ACL](evidence/Hinh4.05_T02_HR_to_Finance_Blocked.png)
 
+### T03 — Kiểm thử chặn Finance → HR (`FIN-PC1` → `HR-PC1`) — **FAIL (do BUG-01)**
+![T03 Finance ping HR bị lọt do chưa gắn ACL](evidence/Hinh4.06_T03_Finance_to_HR_Blocked.png)
+
+### T04 — Kiểm thử chặn Finance → IT (`FIN-PC1` → `IT-PC1`) — **FAIL (do BUG-01 & BUG-02)**
+![T04 Finance ping IT bị lọt](evidence/Hinh4.07_T04_Finance_to_IT_Check.png)
+
+### T05 — Kiểm thử dịch vụ máy chủ nội bộ VLAN 50 (HTTP, FTP, DNS) — **FAIL tổng hợp (HTTP/FTP đạt, DNS đang OFF)**
+![IP cấu hình WEB-Server](evidence/Hinh4.08d_T05_Server_IP.png)
+![Cấu hình dịch vụ HTTP](evidence/Hinh4.08_T05_HTTP_Service_Settings.png)
+![Cấu hình dịch vụ DNS đang OFF](evidence/Hinh4.08a_T05_DNS_Service_Settings.png)
+![Cấu hình dịch vụ TFTP](evidence/Hinh4.08b_T05_TFTP_Service_Settings.png)
+![Cấu hình dịch vụ FTP](evidence/Hinh4.08c_T05_FTP_Service_Settings.png)
+![IT-PC1 ping tới WEB-Server](evidence/Hinh4.08e_T05_IT_to_WEB_Server_Ping.png)
+![IT-PC1 đăng nhập FTP thành công](evidence/Hinh4.08f_T05_FTP_Access.png)
+![IT-PC1 mở Web Browser truy cập HTTP 192.168.50.12](evidence/Hinh4.08g_T05_HTTP_Browser.png)
+
+### T06 — Kiểm thử cô lập Attacker → Nội bộ & Server (`ATTACKER-PC` → `WEB-Server`) — **FAIL (do BUG-01)**
+![T06 Attacker ping Server bị lọt do chưa gắn BLOCK-ATTACKER](evidence/Hinh4.09_T06_Attacker_to_Internal_Blocked.png)
+
+### T07 — Kiểm thử cô lập chiều ngược: Nội bộ → Attacker (`IT-PC1` → `ATTACKER-PC`) — **FAIL (do BUG-03)**
+![T07 IT-PC1 ping Attacker-PC nhận 4/4 gói](evidence/Hinh4.10_T07_Internal_to_Attacker_Check.png)
+
+### T08 — Quản trị SSHv2 hợp lệ từ IT & Management — **PASS**
+![T08 SSH hợp lệ từ IT-PC1](evidence/Hinh4.11a_T08_SSH_IT_Allowed.png)
+![T08 SSH hợp lệ từ MGMT-PC1](evidence/Hinh4.11b_T08_SSH_Mgmt_Allowed.png)
+
+### T09 — Từ chối SSH & Telnet từ VLAN không được cấp quyền — **PASS**
+![T09 Finance bị từ chối SSH và Telnet](evidence/Hinh4.12a_T09_SSH_Telnet_Finance_Denied.png)
+![T09 Attacker bị từ chối SSH](evidence/Hinh4.12b_T09_SSH_Attacker_Denied.png)
+
+### T10 — Truy cập Internet (`8.8.8.8`) & biên dịch NAT/PAT trên `EdgeRouter-Nhom8` — **PASS**
+![T10 IT-PC1 ping 8.8.8.8 thành công](evidence/Hinh4.13_T10_Internet_Ping_IT.png)
+![T10 Thống kê NAT Hits 4 trên EdgeRouter-Nhom8](evidence/Hinh4.13_T10_NAT_Translations_Statistics.png)
+![T10 Bảng dịch địa chỉ NAT active trên EdgeRouter-Nhom8](evidence/Hinh4.13b_T10_NAT_Active_Translations.png)
+
+### T11 — Chặn Attacker truy cập ra Internet (`8.8.8.8`) — **PASS**
+![T11 Attacker bị chặn ra Internet 8.8.8.8](evidence/Hinh4.14_T11_Attacker_to_Internet_Blocked.png)

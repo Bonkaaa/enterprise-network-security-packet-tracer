@@ -42,10 +42,17 @@ Dự án tập trung thiết kế và triển khai một hạ tầng mạng hoà
 │   ├── ISP-Internet.txt                 # Cấu hình Router ISP (Gi0/0, Loopback0 8.8.8.8)
 │   ├── Access-SW1-Nhom8.txt             # Cấu hình Access Switch 1 (VLAN 10 HR, VLAN 20 Finance)
 │   └── Access-SW2-Nhom8.txt             # Cấu hình Access Switch 2 (IT, Mgmt, Servers, Attacker)
-├── docs/                                # Tài liệu thiết kế, sơ đồ và kế hoạch phân công
+├── docs/                                # Tài liệu thiết kế, sơ đồ, kiểm thử QA và báo cáo
 │   ├── PROJECT_PLAN.md                  # Kế hoạch triển khai tổng thể & lộ trình 4 tuần của nhóm
 │   ├── PLAN_THANH_VIEN_1.md             # Kế hoạch chi tiết của Trưởng nhóm (Core Network & Routing)
-│   ├── Screenshots.md                   # Ảnh chụp bằng chứng cấu hình và kết quả kiểm thử CLI
+│   ├── PLAN_THANH_VIEN_3.md             # Kế hoạch chi tiết của TV3 (QA, Testing, Báo cáo & Slide)
+│   ├── TEST_MATRIX_NHOM8.md             # Ma trận kiểm thử thực đo đợt 1 (T01–T13) trên Packet Tracer 9.0.1
+│   ├── QA_ISSUES_FOR_TV1_TV2.md         # Báo cáo lỗi phát hiện trên bản v1 & bộ lệnh sửa cho bản v2
+│   ├── KICH_BAN_DEMO_VA_QA.md           # Kịch bản thuyết trình, Live Demo 5 phút & 12 câu hỏi vấn đáp
+│   ├── Screenshots.md                   # Bộ 32 ảnh minh chứng thực tế chụp từ Packet Tracer 9.0.1
+│   ├── BaoCao_KyThuat_Nhom8_TV3.docx    # Báo cáo kỹ thuật Word (hoàn chỉnh Chương 4–5 + khung Chương 1–3)
+│   ├── Slide_BaoVe_Nhom8.pptx           # Slide thuyết trình bảo vệ đồ án (17 slide 16:9)
+│   ├── evidence/                        # Thư mục chứa 32 ảnh minh chứng kiểm thử gốc (PNG)
 │   ├── SoDo_1_Topology_TongThe.drawio   # Sơ đồ kiến trúc mạng tổng thể 3 tầng (draw.io)
 │   └── SoDo_2_LuongDuLieu.drawio        # Sơ đồ luồng định tuyến và các vùng kiểm soát bảo mật (draw.io)
 ├── NETWORK SECURITY.pkt                 # File mô phỏng Cisco Packet Tracer gốc
@@ -160,20 +167,24 @@ Các file sơ đồ định dạng XML mở được trực tiếp trên [draw.i
 
 ---
 
-## 7. Kịch Bản Kiểm Thử Hệ Thống
+## 7. Kịch Bản Kiểm Thử Hệ Thống (Cập nhật kết quả Audit đợt 1 trên `v1`)
 
-| STT | Kịch Bản Kiểm Thử | Lệnh Kiểm Tra / Thao Tác | Kết Quả Mong Đợi | Trạng Thái |
+> Kết quả thực đo trực tiếp trên Cisco Packet Tracer 9.0.1 với `NETWORK_NHOM8_v1_Core.pkt` (30/11/2026). Chi tiết từng ca và ảnh minh chứng xem tại [`docs/TEST_MATRIX_NHOM8.md`](docs/TEST_MATRIX_NHOM8.md) và [`docs/QA_ISSUES_FOR_TV1_TV2.md`](docs/QA_ISSUES_FOR_TV1_TV2.md).
+
+| ID | Kịch Bản Kiểm Thử | Lệnh Kiểm Tra / Thao Tác | Kết Quả Mong Đợi | Trạng Thái (`v1`) |
 |:---:|---|---|---|:---:|
-| 1 | Các PC trong cùng VLAN kết nối với nhau | `ping 192.168.10.3` từ máy `HR-PC1` | Thành công 100% (`Reply from...`) | ✅ Đã kiểm chứng |
-| 2 | Nhân viên HR truy cập máy phòng Finance | `ping 192.168.20.2` từ máy `HR-PC1` | **Bị chặn 100%** do `HR-ACL` (Destination Host Unreachable) | ✅ Đã kiểm chứng |
-| 3 | Nhân viên Finance truy cập máy phòng HR | `ping 192.168.10.2` từ máy `FIN-PC1` | **Bị chặn 100%** do `FIN-ACL` | ✅ Đã kiểm chứng |
-| 4 | Máy trạm phòng ban truy cập Internet | `ping 8.8.8.8` từ máy `FIN-PC1` / `IT-PC1` | **Thành công** qua cơ chế PAT trên EdgeRouter | ✅ Đã kiểm chứng |
-| 5 | Kiểm tra bảng dịch địa chỉ NAT | `show ip nat translations` trên `EdgeRouter-Nhom8` | Hiển thị bản dịch từ `192.168.x.x` sang `203.0.113.2` | ✅ Đã kiểm chứng |
-| 6 | Nhân viên IT kết nối quản trị SSH | `ssh -l ITADMIN 192.168.30.1` từ `IT-PC1` | Đăng nhập thành công vào CLI `CoreSW-Nhom8` | ✅ Đã kiểm chứng |
-| 7 | Nhân viên Finance cố kết nối SSH vào CoreSW | `ssh -l ITADMIN 192.168.20.1` từ `FIN-PC1` | **Bị từ chối** (`Connection closed / refused`) | ✅ Đã kiểm chứng |
-| 8 | Attacker cố tình ping quét mạng nội bộ | `ping 192.168.50.10` từ `ATTACKER-PC` | **Bị chặn 100%** do `BLOCK-ATTACKER` | ✅ Đã kiểm chứng |
-| 9 | Attacker cố tình truy cập ra Internet | `ping 8.8.8.8` từ `ATTACKER-PC` | **Bị chặn 100%** (Không được cấp quyền NAT) | ✅ Đã kiểm chứng |
-| 10 | Bắt gói tin và chứng minh bằng Simulation | Chế độ Simulation Mode (bắt gói ICMP/TCP) | Gói tin xuất hiện dấu X đỏ tại SVI trên CoreSW | ✅ Đã kiểm chứng |
+| T01 | Các PC trong cùng VLAN kết nối với nhau | `ping 192.168.10.20` từ `HR-PC1` (`192.168.10.10`) | Thành công 100% (`Reply from...`) | ✅ PASS (4/4) |
+| T02 | Nhân viên HR truy cập máy phòng Finance | `ping 192.168.20.10` từ `HR-PC1` | **Bị chặn 100%** do `HR-ACL` | ❌ FAIL *(SVI Vlan10 chưa gắn ACL — chờ v2)* |
+| T03 | Nhân viên Finance truy cập máy phòng HR | `ping 192.168.10.10` từ `FIN-PC1` | **Bị chặn 100%** do `FIN-ACL` | ❌ FAIL *(SVI Vlan20 chưa gắn ACL — chờ v2)* |
+| T04 | Nhân viên Finance truy cập mạng IT | `ping 192.168.30.10` từ `FIN-PC1` | **Bị chặn 100%** theo đề cương | ❌ FAIL *(thiếu rule chặn IT & chưa gắn SVI — chờ v2)* |
+| T05 | Truy cập dịch vụ Server nội bộ (HTTP/FTP/DNS) | `http://192.168.50.12`, `ftp 192.168.50.12`, DNS từ `IT-PC1` | HTTP, FTP, DNS hoạt động đủ | ⚠️ FAIL tổng hợp *(HTTP/FTP PASS; DNS đang OFF)* |
+| T06 | Attacker cố ping quét mạng nội bộ & Server | `ping 192.168.50.12` từ `ATTACKER-PC` | **Bị chặn 100%** do `BLOCK-ATTACKER` | ❌ FAIL *(SVI Vlan99 chưa gắn ACL — chờ v2)* |
+| T07 | Cô lập chiều ngược: Nội bộ → Attacker | `ping 192.168.99.10` từ `IT-PC1` | **Bị chặn 100%** (cô lập hai chiều) | ❌ FAIL *(chưa chặn chiều vào VLAN 99 — chờ v2)* |
+| T08 | IT & Management kết nối quản trị SSH | `ssh -l ITADMIN 192.168.30.1` & `.40.1` | Đăng nhập thành công `CoreSW-Nhom8#` | ✅ PASS |
+| T09 | Finance & Attacker thử SSH/Telnet vào CoreSW | `ssh` / `telnet` từ `FIN-PC1`, `ATTACKER-PC` | **Bị từ chối** (`Connection refused`) | ✅ PASS |
+| T10 | Truy cập Internet & bảng dịch địa chỉ NAT/PAT | `ping 8.8.8.8` + `show ip nat translations` | Ping thông; dịch `192.168.30.10 -> 203.0.113.2` | ✅ PASS |
+| T11 | Attacker cố truy cập ra Internet | `ping 8.8.8.8` từ `ATTACKER-PC` | **Bị chặn 100%** (ngoài ACL NAT) | ✅ PASS (4/4 lost) |
+| T12–T13 | Simulation Mode (PDU dấu X đỏ) & Bật/tắt ACL | Simulation Mode (`Shift+S`) + toggle `HR-ACL` | Gói tin xuất hiện dấu X đỏ tại CoreSW | ⏳ Chờ bản `v2` (sau khi gắn ACL vào SVI) |
 
 ---
 
