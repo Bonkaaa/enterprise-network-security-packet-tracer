@@ -1,7 +1,7 @@
 # KẾ HOẠCH CHI TIẾT CHO THÀNH VIÊN 1 (TRƯỞNG NHÓM)
 ## Vai trò: Trưởng nhóm – Kỹ sư Thiết kế Mạng & Định tuyến Core (Core Network & Routing Lead)
 **Đề tài:** Thiết kế và mô phỏng hệ thống mạng doanh nghiệp an toàn sử dụng VLAN, Inter-VLAN Routing và ACL trên Cisco Packet Tracer  
-**Tài liệu tham chiếu:** [`PROJECT_PLAN.md`](PROJECT_PLAN.md) | File gốc: [`NETWORK SECURITY.pkt`](NETWORK%20SECURITY.pkt)
+**Tài liệu tham chiếu:** [`PROJECT_PLAN.md`](PROJECT_PLAN.md) | File gốc: [`NETWORK SECURITY.pkt`](../../NETWORK%20SECURITY.pkt)
 
 ---
 
@@ -38,17 +38,17 @@ Công việc của bạn gồm **6 Giai đoạn** theo đúng thứ tự từ l�
 * [x] Chốt deadline nội bộ từng tuần với 2 thành viên còn lại.
 
 ### Bước 0.3: Mở và đọc hiểu file dự án gốc có sẵn
-* [x] Mở file [`NETWORK SECURITY.pkt`](NETWORK%20SECURITY.pkt) bằng Cisco Packet Tracer để xem bố cục hiện tại (gồm `CORE-SW`, `Access-SW1`, `Access-SW2`, 14 PC/Laptop, 3 Server, 1 Attacker PC).
+* [x] Mở file [`NETWORK SECURITY.pkt`](../../NETWORK%20SECURITY.pkt) bằng Cisco Packet Tracer để xem bố cục hiện tại (gồm `CORE-SW`, `Access-SW1`, `Access-SW2`, 14 PC/Laptop, 3 Server, 1 Attacker PC).
 * [x] Mở đọc 3 file cấu hình mẫu trong thư mục `Configs/` bằng VS Code để biết các cổng đang dùng:
-  * [`Configs/CORE-SW.txt`](Configs/CORE-SW.txt): `CORE-SW` là Switch Layer 3 (3560), đang dùng `GigabitEthernet0/1` nối xuống `Access-SW1` và `GigabitEthernet0/2` nối xuống `Access-SW2`.
-  * [`Configs/Access-SW1.txt`](Configs/Access-SW1.txt): Quản lý VLAN 10 (HR) và VLAN 20 (Finance).
-  * [`Configs/Access-SW2.txt`](Configs/Access-SW2.txt): Quản lý VLAN 30 (IT), VLAN 40 (Management), VLAN 50 (Servers) và VLAN 99 (Attacker).
+  * [`Configs/CORE-SW-Nhom8.txt`](../../Configs/CORE-SW-Nhom8.txt): `CORE-SW` là Switch Layer 3 (3560), đang dùng `GigabitEthernet0/1` nối xuống `Access-SW1` và `GigabitEthernet0/2` nối xuống `Access-SW2`.
+  * [`Configs/Access-SW1-Nhom8.txt`](../../Configs/Access-SW1-Nhom8.txt): Quản lý VLAN 10 (HR) và VLAN 20 (Finance).
+  * [`Configs/Access-SW2-Nhom8.txt`](../../Configs/Access-SW2-Nhom8.txt): Quản lý VLAN 30 (IT), VLAN 40 (Management), VLAN 50 (Servers) và VLAN 99 (Attacker).
 
 ---
 
 ## GIAI ĐOẠN 1: QUY HOẠCH MẠNG, ĐỊA CHỈ IP & ĐẶT TÊN THIẾT BỊ (NGÀY 3–4)
 
-> **Lưu ý quan trọng:** File gốc trên GitHub chỉ có mạng LAN nội bộ, **chưa có Router biên và kết nối Internet**. Phần mở rộng Router biên + NAT/PAT là nhiệm vụ trọng tâm của bạn để bài nhóm đạt điểm cao và đúng mục tiêu trong [`Thiết kế mạng nhóm 8.pdf`](Thiết%20kế%20mạng%20nhóm%208.pdf).
+> **Lưu ý quan trọng:** File gốc trên GitHub chỉ có mạng LAN nội bộ, **chưa có Router biên và kết nối Internet**. Phần mở rộng Router biên + NAT/PAT là nhiệm vụ trọng tâm của bạn để bài nhóm đạt điểm cao và đúng mục tiêu trong [`Thiết kế mạng nhóm 8.pdf`](../../Thiết%20kế%20mạng%20nhóm%208.pdf).
 
 ### Bước 1.1: Chốt danh sách đổi tên thiết bị (Tránh bị đánh dấu copy bài mẫu)
 * [x] Chốt quy ước đặt tên cho cả nhóm dùng thống nhất trong Packet Tracer, file Config và Báo cáo:
@@ -87,7 +87,7 @@ Công việc của bạn gồm **6 Giai đoạn** theo đúng thứ tự từ l�
 ## GIAI ĐOẠN 2: CHỈNH SỬA TOPOLOGY TRÊN CISCO PACKET TRACER (NGÀY 5)
 
 ### Bước 2.1: Lưu bản sao làm việc riêng
-* [x] Mở file [`NETWORK SECURITY.pkt`](NETWORK%20SECURITY.pkt).
+* [x] Mở file [`NETWORK SECURITY.pkt`](../../NETWORK%20SECURITY.pkt).
 * [x] Chọn **File > Save As...** lưu ngay thành **`NETWORK_NHOM8_v1_Core.pkt`** để không làm hỏng file gốc.
 
 ### Bước 2.2: Đổi tên thiết bị & sắp xếp lại bố cục
@@ -110,7 +110,7 @@ Công việc của bạn gồm **6 Giai đoạn** theo đúng thứ tự từ l�
 > **Nguyên tắc làm việc:** Viết/sửa toàn bộ lệnh trên **VS Code** trước để kiểm tra kỹ rồi mới Copy & Paste vào cửa sổ CLI trong Packet Tracer. Điều này giúp bạn có sẵn file `.txt` sạch sẽ để nộp và chèn vào Báo cáo.
 
 ### Bước 3.1: Cấu hình `CoreSW-Nhom8` (Cập nhật file `Configs/CORE-SW-Nhom8.txt`)
-* [x] Mở file [`Configs/CORE-SW-Nhom8.txt`](Configs/CORE-SW-Nhom8.txt) trong VS Code, kiểm tra lại phần định tuyến Core và bổ sung phần Uplink + Default Route lên EdgeRouter:
+* [x] Mở file [`Configs/CORE-SW-Nhom8.txt`](../../Configs/CORE-SW-Nhom8.txt) trong VS Code, kiểm tra lại phần định tuyến Core và bổ sung phần Uplink + Default Route lên EdgeRouter:
   * Đổi `hostname CORE-SW` thành `hostname CoreSW-Nhom8`.
   * Đảm bảo đã có `ip routing`, các `vlan 10, 20, 30, 40, 50, 99`, các `interface Vlan10`..`Vlan99` với Gateway `.1`, và 2 cổng trunk `Gi0/1`, `Gi0/2`.
   * **Bổ sung thêm đoạn lệnh kết nối lên EdgeRouter ở trước dòng `end`:**
@@ -238,24 +238,25 @@ Trong thời gian chờ Thành viên 2 cấu hình bảo mật và Thành viên 
 * [x] Truy cập [app.diagrams.net](https://app.diagrams.net/) > Chọn **Create New Diagram > Blank Diagram**.
 * [x] Ở thanh bên trái phía dưới, bấm **+ More Shapes...** > Tìm mục **Networking** > Tích chọn **Cisco** (hoặc **Cisco 19**) > Bấm **Apply**.
 * [x] Vẽ 2 sơ đồ chuẩn để phục vụ Báo cáo & Slide:
-  1. **Sơ đồ 1: Sơ đồ kiến trúc tổng thể (Logical Topology)** (`docs/SoDo_1_Topology_TongThe.drawio`): Thể hiện rõ 3 tầng (Edge/ISP $\rightarrow$ Core Layer `CoreSW-Nhom8` $\rightarrow$ Access Layer `AccessSW1-Nhom8`, `AccessSW2-Nhom8` $\rightarrow$ 6 vùng VLAN màu sắc phân biệt + ghi chú Subnet `/24`, Gateway `.1` và đường link `/30`).
-  2. **Sơ đồ 2: Sơ đồ luồng định tuyến & kiểm soát bảo mật (Traffic Flow & Security Zones)** (`docs/SoDo_2_LuongDuLieu.drawio`): Chỉ rõ chiều đi của gói tin hợp lệ ra Internet (qua NAT), chiều gói tin bị chặn giữa HR $\leftrightarrow$ Finance và vùng Attacker bị cô lập.
-* [x] Lưu trữ file `draw.io` tại thư mục `docs/` (`docs/SoDo_1_Topology_TongThe.drawio`, `docs/SoDo_2_LuongDuLieu.drawio`) phục vụ trích xuất ảnh chèn vào Báo cáo & Slide.
+  1. **Sơ đồ 1: Sơ đồ kiến trúc tổng thể (Logical Topology)** ([`docs/diagrams/SoDo_1_Topology_TongThe.drawio`](../diagrams/SoDo_1_Topology_TongThe.drawio)): Thể hiện rõ 3 tầng (Edge/ISP $\rightarrow$ Core Layer `CoreSW-Nhom8` $\rightarrow$ Access Layer `AccessSW1-Nhom8`, `AccessSW2-Nhom8` $\rightarrow$ 6 vùng VLAN màu sắc phân biệt + ghi chú Subnet `/24`, Gateway `.1` và đường link `/30`).
+  2. **Sơ đồ 2: Sơ đồ luồng định tuyến & kiểm soát bảo mật (Traffic Flow & Security Zones)** ([`docs/diagrams/SoDo_2_LuongDuLieu.drawio`](../diagrams/SoDo_2_LuongDuLieu.drawio)): Chỉ rõ chiều đi của gói tin hợp lệ ra Internet (qua NAT), chiều gói tin bị chặn giữa HR $\leftrightarrow$ Finance và vùng Attacker bị cô lập.
+* [x] Lưu trữ file `draw.io` tại thư mục `docs/diagrams/` phục vụ trích xuất ảnh chèn vào Báo cáo & Slide.
 
-### Bước 5.2: Viết Chương 1 & Chương 2 của Báo cáo kỹ thuật (trên Word / Google Docs)
-* [ ] **Chương 1: Tổng quan đề tài & Phân tích yêu cầu hệ thống (khoảng 5–7 trang):**
+### Bước 5.2: Viết Chương 1 & Chương 2 của Báo cáo kỹ thuật (Đã hoàn thiện bản thảo [`docs/report/BAN_THAO_CHUONG_1_CHUONG_2.md`](../report/BAN_THAO_CHUONG_1_CHUONG_2.md))
+* [x] **Chương 1: Tổng quan đề tài & Phân tích yêu cầu hệ thống (khoảng 5–7 trang):**
   * **1.1. Đặt vấn đề & Bối cảnh doanh nghiệp:** Mô tả doanh nghiệp công nghệ quy mô 100–200 nhân viên gồm các phòng ban (HR, Finance, IT, Management) dùng chung hạ tầng dễ gặp rủi ro bảo mật nội bộ, lộ lọt dữ liệu lương/tài chính, broadcast storm.
   * **1.2. Mục tiêu và Phạm vi dự án:** Phân tách VLAN, kiểm soát truy cập bằng ACL, bảo mật quản trị qua SSHv2, kết nối Internet qua NAT/PAT và kiểm thử bằng kịch bản giả lập Attacker.
   * **1.3. Phân tích yêu cầu kỹ thuật & Ma trận quyền truy cập:** Lập bảng ai được phép truy cập ai (ví dụ: HR $\leftrightarrow$ Finance = Cấm; Attacker $\rightarrow$ Toàn mạng = Cấm; IT/Mgmt $\rightarrow$ CoreSW SSH = Cho phép; Hợp lệ $\rightarrow$ Server/Internet = Cho phép).
   * **1.4. Lựa chọn công nghệ & Công cụ:** Giới thiệu lý do dùng Cisco Packet Tracer, Switch L3 3560 (SVI routing), Switch L2 2960, chuẩn 802.1Q, Extended ACL, NAT/PAT.
 
-* [ ] **Chương 2: Thiết kế hệ thống mạng & Triển khai hạ tầng Core (khoảng 8–10 trang):**
+* [x] **Chương 2: Thiết kế hệ thống mạng & Triển khai hạ tầng Core (khoảng 8–10 trang):**
   * **2.1. Thiết kế mô hình mạng phân cấp (Core – Access – Edge):** Chèn ảnh sơ đồ `draw.io` đã vẽ ở Bước 5.1, giải thích vai trò của từng thiết bị (`CoreSW-Nhom8`, `AccessSW1/2-Nhom8`, `EdgeRouter-Nhom8`, `ISP-Internet`).
   * **2.2. Quy hoạch VLAN và Địa chỉ IP:** Chèn Bảng quy hoạch VLAN & Subnetting ở Bước 1.2, giải thích cách chia IP hợp lý cho 100–200 nhân viên (`/24` hỗ trợ tối đa 254 host/phòng ban, dư địa mở rộng tốt).
   * **2.3. Thiết kế định tuyến Inter-VLAN (SVI) và Kết nối Internet (NAT/PAT):** Giải thích tại sao chọn SVI trên Switch L3 3560 thay vì Router-on-a-Stick (hiệu năng chuyển mạch phần cứng ASIC cao hơn, tránh nghẽn cổ chai). Giải thích nguyên lý NAT Overload (`ip nat inside/outside`) và Static Route hai chiều.
-  * **2.4. Chi tiết cấu hình thiết bị Core & Router biên:** Trích dẫn các đoạn lệnh trong `Configs/CORE-SW.txt`, `Configs/EDGE-ROUTER.txt`, `Configs/ISP-ROUTER.txt` kèm chú thích giải thích ý nghĩa từng lệnh bằng tiếng Việt.
+  * **2.4. Chi tiết cấu hình thiết bị Core & Router biên:** Trích dẫn các đoạn lệnh trong `Configs/CORE-SW-Nhom8.txt`, `Configs/EdgeRouter-Nhom8.txt`, `Configs/ISP-Internet.txt` kèm chú thích giải thích ý nghĩa từng lệnh bằng tiếng Việt.
+  * **2.5. Tự kiểm chứng tầng Core & Kết quả đo lường ban đầu:** Ghi nhận trạng thái cổng, kết quả ping 8.8.8.8 (100%), bảng `show ip nat translations` và cô lập VLAN 99.
 
-* [ ] Gửi file Word Chương 1 & Chương 2 lên Drive cho Thành viên 3 ghép vào quyển Báo cáo tổng.
+* [ ] Gửi nội dung Chương 1 & Chương 2 lên Drive (hoặc xuất sang LaTeX / Word) cho Thành viên 3 ghép vào quyển Báo cáo tổng.
 
 ---
 

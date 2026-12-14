@@ -242,20 +242,21 @@ Trong thời gian chờ Thành viên 2 cấu hình bảo mật và Thành viên 
   2. **Sơ đồ 2: Sơ đồ luồng định tuyến & kiểm soát bảo mật (Traffic Flow & Security Zones)** (`docs/SoDo_2_LuongDuLieu.drawio`): Chỉ rõ chiều đi của gói tin hợp lệ ra Internet (qua NAT), chiều gói tin bị chặn giữa HR $\leftrightarrow$ Finance và vùng Attacker bị cô lập.
 * [x] Lưu trữ file `draw.io` tại thư mục `docs/` (`docs/SoDo_1_Topology_TongThe.drawio`, `docs/SoDo_2_LuongDuLieu.drawio`) phục vụ trích xuất ảnh chèn vào Báo cáo & Slide.
 
-### Bước 5.2: Viết Chương 1 & Chương 2 của Báo cáo kỹ thuật (trên Word / Google Docs)
-* [ ] **Chương 1: Tổng quan đề tài & Phân tích yêu cầu hệ thống (khoảng 5–7 trang):**
+### Bước 5.2: Viết Chương 1 & Chương 2 của Báo cáo kỹ thuật (Đã hoàn thiện bản thảo `docs/BAN_THAO_CHUONG_1_CHUONG_2.md`)
+* [x] **Chương 1: Tổng quan đề tài & Phân tích yêu cầu hệ thống (khoảng 5–7 trang):**
   * **1.1. Đặt vấn đề & Bối cảnh doanh nghiệp:** Mô tả doanh nghiệp công nghệ quy mô 100–200 nhân viên gồm các phòng ban (HR, Finance, IT, Management) dùng chung hạ tầng dễ gặp rủi ro bảo mật nội bộ, lộ lọt dữ liệu lương/tài chính, broadcast storm.
   * **1.2. Mục tiêu và Phạm vi dự án:** Phân tách VLAN, kiểm soát truy cập bằng ACL, bảo mật quản trị qua SSHv2, kết nối Internet qua NAT/PAT và kiểm thử bằng kịch bản giả lập Attacker.
   * **1.3. Phân tích yêu cầu kỹ thuật & Ma trận quyền truy cập:** Lập bảng ai được phép truy cập ai (ví dụ: HR $\leftrightarrow$ Finance = Cấm; Attacker $\rightarrow$ Toàn mạng = Cấm; IT/Mgmt $\rightarrow$ CoreSW SSH = Cho phép; Hợp lệ $\rightarrow$ Server/Internet = Cho phép).
   * **1.4. Lựa chọn công nghệ & Công cụ:** Giới thiệu lý do dùng Cisco Packet Tracer, Switch L3 3560 (SVI routing), Switch L2 2960, chuẩn 802.1Q, Extended ACL, NAT/PAT.
 
-* [ ] **Chương 2: Thiết kế hệ thống mạng & Triển khai hạ tầng Core (khoảng 8–10 trang):**
+* [x] **Chương 2: Thiết kế hệ thống mạng & Triển khai hạ tầng Core (khoảng 8–10 trang):**
   * **2.1. Thiết kế mô hình mạng phân cấp (Core – Access – Edge):** Chèn ảnh sơ đồ `draw.io` đã vẽ ở Bước 5.1, giải thích vai trò của từng thiết bị (`CoreSW-Nhom8`, `AccessSW1/2-Nhom8`, `EdgeRouter-Nhom8`, `ISP-Internet`).
   * **2.2. Quy hoạch VLAN và Địa chỉ IP:** Chèn Bảng quy hoạch VLAN & Subnetting ở Bước 1.2, giải thích cách chia IP hợp lý cho 100–200 nhân viên (`/24` hỗ trợ tối đa 254 host/phòng ban, dư địa mở rộng tốt).
   * **2.3. Thiết kế định tuyến Inter-VLAN (SVI) và Kết nối Internet (NAT/PAT):** Giải thích tại sao chọn SVI trên Switch L3 3560 thay vì Router-on-a-Stick (hiệu năng chuyển mạch phần cứng ASIC cao hơn, tránh nghẽn cổ chai). Giải thích nguyên lý NAT Overload (`ip nat inside/outside`) và Static Route hai chiều.
-  * **2.4. Chi tiết cấu hình thiết bị Core & Router biên:** Trích dẫn các đoạn lệnh trong `Configs/CORE-SW.txt`, `Configs/EDGE-ROUTER.txt`, `Configs/ISP-ROUTER.txt` kèm chú thích giải thích ý nghĩa từng lệnh bằng tiếng Việt.
+  * **2.4. Chi tiết cấu hình thiết bị Core & Router biên:** Trích dẫn các đoạn lệnh trong `Configs/CORE-SW-Nhom8.txt`, `Configs/EdgeRouter-Nhom8.txt`, `Configs/ISP-Internet.txt` kèm chú thích giải thích ý nghĩa từng lệnh bằng tiếng Việt.
+  * **2.5. Tự kiểm chứng tầng Core & Kết quả đo lường ban đầu:** Ghi nhận trạng thái cổng, kết quả ping 8.8.8.8 (100%), bảng `show ip nat translations` và cô lập VLAN 99.
 
-* [ ] Gửi file Word Chương 1 & Chương 2 lên Drive cho Thành viên 3 ghép vào quyển Báo cáo tổng.
+* [ ] Gửi nội dung Chương 1 & Chương 2 lên Drive (hoặc xuất sang LaTeX / Word) cho Thành viên 3 ghép vào quyển Báo cáo tổng.
 
 ---
 

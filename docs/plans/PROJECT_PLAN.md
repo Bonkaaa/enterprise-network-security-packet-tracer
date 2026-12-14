@@ -54,7 +54,7 @@
 #### 🌟 PHƯƠNG ÁN A: Quy trình "Chuyền tay theo phiên bản" (Khuyên dùng nhất – Cực kỳ an toàn)
 Vì đồ án mạng có tính chất kế thừa từng tầng (phải có Core và IP trước -> mới có Access Switch và ACL -> mới có hệ thống để kiểm thử), nhóm thực hiện theo dây chuyền:
 1. **Giai đoạn 1 (TV1 làm):**
-   * Lấy file gốc [`NETWORK SECURITY.pkt`](../NETWORK%20SECURITY.pkt), đổi tên thiết bị thành `CoreSW-Nhom8`, kéo thêm Router biên, cấu hình xong Core Switch và IP Gateway (SVI).
+   * Lấy file gốc [`NETWORK SECURITY.pkt`](../../NETWORK%20SECURITY.pkt), đổi tên thiết bị thành `CoreSW-Nhom8`, kéo thêm Router biên, cấu hình xong Core Switch và IP Gateway (SVI).
    * Lưu thành file: `NETWORK_NHOM8_v1_Core.pkt`.
    * Đẩy file `v1` này lên Google Drive chung của nhóm.
 2. **Giai đoạn 2 (TV2 làm):**
@@ -73,10 +73,10 @@ Vì đồ án mạng có tính chất kế thừa từng tầng (phải có Core
 
 #### 🚀 PHƯƠNG ÁN B: "Làm việc độc lập qua File Text lệnh CLI" (Chuẩn phương pháp Kỹ sư mạng)
 Bản chất mọi cấu hình trong thiết bị Cisco đều là các đoạn mã lệnh text (CLI Script). Nhóm có thể làm song song mà không cần đợi nhau:
-1. Cả 3 thành viên đều tải file [`NETWORK SECURITY.pkt`](../NETWORK%20SECURITY.pkt) về máy riêng để tự do thử nghiệm độc lập.
+1. Cả 3 thành viên đều tải file [`NETWORK SECURITY.pkt`](../../NETWORK%20SECURITY.pkt) về máy riêng để tự do thử nghiệm độc lập.
 2. Khi làm việc, mỗi người viết và lưu các đoạn lệnh cấu hình của mình vào các file text riêng trong thư mục `Configs/`:
-   * **TV1** phụ trách viết file text: [`Configs/CORE-SW.txt`](../Configs/CORE-SW.txt) và `Configs/EDGE-ROUTER.txt`.
-   * **TV2** phụ trách viết file text: [`Configs/Access-SW1.txt`](../Configs/Access-SW1.txt), `Configs/Access-SW2.txt` và `Configs/ACL-SECURITY.txt`.
+   * **TV1** phụ trách viết file text: [`Configs/CORE-SW-Nhom8.txt`](../../Configs/CORE-SW-Nhom8.txt) và [`Configs/EdgeRouter-Nhom8.txt`](../../Configs/EdgeRouter-Nhom8.txt).
+   * **TV2** phụ trách viết file text: [`Configs/Access-SW1-Nhom8.txt`](../../Configs/Access-SW1-Nhom8.txt) và [`Configs/Access-SW2-Nhom8.txt`](../../Configs/Access-SW2-Nhom8.txt).
 3. Đến buổi họp nhóm (hoặc gọi Discord/Google Meet chia sẻ màn hình):
    * Một bạn đại diện mở một file Packet Tracer sạch.
    * Lần lượt mở CLI của từng Switch/Router, copy toàn bộ nội dung trong các file `.txt` của TV1 và TV2 dán (paste) vào.
@@ -104,12 +104,12 @@ Bản chất mọi cấu hình trong thiết bị Cisco đều là các đoạn 
 
 #### 🛠️ Hướng dẫn cách làm chi tiết từng bước:
 1. **Bước 1 - Mở & Khởi tạo Topology (trên Packet Tracer):**
-   * Mở file có sẵn [`NETWORK SECURITY.pkt`](../NETWORK%20SECURITY.pkt).
+   * Mở file có sẵn [`NETWORK SECURITY.pkt`](../../NETWORK%20SECURITY.pkt).
    * Đổi tên thiết bị mang dấu ấn Nhóm 8: Click vào thiết bị > Tab **Config** > Đổi Display Name & Hostname (ví dụ: `CoreSW-Nhom8`).
    * Kéo thêm 01 **Router 2911** (hoặc 1941) đóng vai trò Router biên (`EdgeRouter-Nhom8`) và 01 Router đóng vai trò mạng ngoài (`ISP-Internet`).
    * Dùng cáp thẳng (Copper Straight-Through) nối từ port `GigabitEthernet` của Core Switch lên Router biên.
 2. **Bước 2 - Viết kịch bản cấu hình Core Switch (trên VS Code):**
-   * Mở VS Code, tạo/chỉnh sửa file [`Configs/CORE-SW.txt`](../Configs/CORE-SW.txt).
+   * Mở VS Code, tạo/chỉnh sửa file [`Configs/CORE-SW-Nhom8.txt`](../../Configs/CORE-SW-Nhom8.txt).
    * Soạn thảo các lệnh kích hoạt định tuyến L3 và cấu hình các SVI (Switch Virtual Interface) đóng vai trò Gateway cho từng VLAN:
      ```cisco
      enable
@@ -179,7 +179,7 @@ Bản chất mọi cấu hình trong thiết bị Cisco đều là các đoạn 
 
 #### 🛠️ Hướng dẫn cách làm chi tiết từng bước:
 1. **Bước 1 - Cấu hình Access Switch 1 & 2 (trên VS Code & Packet Tracer):**
-   * Mở file cấu hình [`Configs/Access-SW1.txt`](../Configs/Access-SW1.txt) và [`Configs/Access-SW2.txt`](../Configs/Access-SW2.txt).
+   * Mở file cấu hình [`Configs/Access-SW1-Nhom8.txt`](../../Configs/Access-SW1-Nhom8.txt) và [`Configs/Access-SW2-Nhom8.txt`](../../Configs/Access-SW2-Nhom8.txt).
    * Khai báo các VLAN trên Access Switch.
    * Gán các cổng nối xuống PC theo chế độ Access mode:
      ```cisco
