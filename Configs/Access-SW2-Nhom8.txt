@@ -1,5 +1,10 @@
-hostname Access-SW2
+! ==========================================================
+! CAU HINH ACCESS SWITCH 2 (AccessSW2-Nhom8)
+! Quan ly: VLAN 30 (IT), 40 (Management), 50 (Servers), 99 (Attacker)
+! ==========================================================
+hostname AccessSW2-Nhom8
 
+! 1. Khoi tao VLAN tren Access Switch 2
 vlan 30
  name IT
 vlan 40
@@ -8,35 +13,51 @@ vlan 50
  name Servers
 vlan 99
  name Attacker
+exit
 
+! 2. Gan cong Access cho phong Ky thuat (IT - VLAN 30)
 interface range FastEthernet0/1 - 4
+ description Access Ports - VLAN 30 (IT)
  switchport mode access
  switchport access vlan 30
  spanning-tree portfast
  no shutdown
+exit
 
+! 3. Gan cong Access cho Ban Giam doc (Management - VLAN 40)
 interface range FastEthernet0/5 - 6
+ description Access Ports - VLAN 40 (Management)
  switchport mode access
  switchport access vlan 40
  spanning-tree portfast
  no shutdown
+exit
 
+! 4. Gan cong Access cho cum May chu (Servers - VLAN 50)
 interface range FastEthernet0/7 - 9
+ description Access Ports - VLAN 50 (Servers)
  switchport mode access
  switchport access vlan 50
  spanning-tree portfast
  no shutdown
+exit
 
+! 5. Gan cong co lap cho thiet bi tan cong (Attacker - VLAN 99)
 interface FastEthernet0/10
+ description Isolated Port - VLAN 99 (Attacker)
  switchport mode access
  switchport access vlan 99
  spanning-tree portfast
  no shutdown
+exit
 
+! 6. Cong Trunk 802.1Q noi len CoreSW-Nhom8 (Gi0/2)
 interface GigabitEthernet0/1
+ description Trunk Uplink to CoreSW-Nhom8 (Gi0/2)
  switchport mode trunk
  switchport trunk allowed vlan 30,40,50,99
  no shutdown
+exit
 
 end
 write memory

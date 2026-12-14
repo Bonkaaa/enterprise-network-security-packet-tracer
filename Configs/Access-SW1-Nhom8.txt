@@ -1,26 +1,41 @@
-hostname Access-SW1
+! ==========================================================
+! CAU HINH ACCESS SWITCH 1 (AccessSW1-Nhom8)
+! Quan ly: VLAN 10 (HR) & VLAN 20 (Finance)
+! ==========================================================
+hostname AccessSW1-Nhom8
 
+! 1. Khoi tao VLAN tren Access Switch 1
 vlan 10
  name HR
 vlan 20
  name Finance
+exit
 
+! 2. Gan cong Access cho phong Nhan su (HR - VLAN 10)
 interface range FastEthernet0/1 - 4
+ description Access Ports - VLAN 10 (HR)
  switchport mode access
  switchport access vlan 10
  spanning-tree portfast
  no shutdown
+exit
 
+! 3. Gan cong Access cho phong Ke toan (Finance - VLAN 20)
 interface range FastEthernet0/5 - 8
+ description Access Ports - VLAN 20 (Finance)
  switchport mode access
  switchport access vlan 20
  spanning-tree portfast
  no shutdown
+exit
 
+! 4. Cong Trunk 802.1Q noi len CoreSW-Nhom8 (Gi0/1)
 interface GigabitEthernet0/1
+ description Trunk Uplink to CoreSW-Nhom8 (Gi0/1)
  switchport mode trunk
  switchport trunk allowed vlan 10,20
  no shutdown
+exit
 
 end
 write memory
