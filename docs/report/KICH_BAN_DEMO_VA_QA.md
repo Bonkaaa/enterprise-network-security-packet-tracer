@@ -17,7 +17,10 @@
 
 ## 2. KỊCH BẢN LIVE DEMO TRỰC TIẾP TRÊN PACKET TRACER (5 PHÚT)
 
-> **Chuẩn bị bắt buộc trước giờ bảo vệ:** Cả 3 thành viên đều mở sẵn **`NETWORK_NHOM8_FINAL.pkt`** (trên Cisco Packet Tracer 9.0.1), chờ toàn bộ đèn chuyển xanh (`Alt+D` Fast Forward Time), mở sẵn trước 4 cửa sổ: `CoreSW-Nhom8` (CLI), `EdgeRouter-Nhom8` (CLI), `HR-PC1` (CMD), `IT-PC1` (CMD).
+> **Chuẩn bị bắt buộc trước giờ bảo vệ (CỰC KỲ QUAN TRỌNG):**
+> 1. Cả 3 thành viên đều mở sẵn **`NETWORK_NHOM8_FINAL.pkt`** bằng **Cisco Packet Tracer 9.0.1**, chờ toàn bộ đèn chuyển xanh (`Alt+D` Fast Forward Time).
+> 2. **BẮT BUỘC nạp lại 4 dòng gắn ACL trên SVI của `CoreSW-Nhom8`** bằng cách copy-paste 10 dòng trong file **`Configs/APPLY-SVI-ACL-ON-OPEN.txt`** vào tab CLI của `CoreSW-Nhom8` (mất 3 giây — do bug của Cisco Packet Tracer 8.x/9.0 không lưu `ip access-group` trên SVI của Catalyst 3560 khi đóng/mở lại `.pkt`).
+> 3. Mở sẵn 4 cửa sổ: `CoreSW-Nhom8` (CLI), `EdgeRouter-Nhom8` (CLI), `HR-PC1` (CMD), `IT-PC1` (CMD + Web Browser `http://portal.nhom8.internal`).
 
 | Bước | Người thao tác | Thao tác trực tiếp trên Packet Tracer | Kết quả cần chỉ cho giảng viên thấy |
 |:---:|---|---|---|
@@ -66,3 +69,9 @@
 
 12. **Mô hình hiện tại có những hạn chế bảo mật nào nếu đem áp dụng ra doanh nghiệp thật?**
     * *Trả lời:* Có 4 hạn chế chính: (1) Extended ACL trên Switch là lọc gói **không trạng thái (stateless)**, không thay thế được tường lửa có trạng thái/NGFW (như Cisco ASA/FTD có IPS/IDS); (2) Chưa có phòng thủ Layer 2 trên Access Switch (Port Security, DHCP Snooping, Dynamic ARP Inspection); (3) Thiếu dự phòng thiết bị (Single Point of Failure tại CoreSW và EdgeRouter, chưa có HSRP/EtherChannel/Dual-ISP); (4) Số lượng PC trong Packet Tracer chỉ mang tính đại diện, không phản ánh hiệu năng tải thực tế của 100–200 người dùng.
+
+13. **Vì sao khi kiểm chứng tắt riêng `HR-ACL` trên `Vlan10` mà `HR-PC1` ping sang `FIN-PC1` vẫn không thấy Reply (`Request timed out`)?**
+    * *Trả lời:* Đây chính là bằng chứng bảo vệ hai chiều độc lập. Khi gỡ `HR-ACL`, gói **ICMP Echo Request** từ HR đã đi tới được `FIN-PC1`, nhưng gói **ICMP Echo Reply** từ `FIN-PC1` quay về lại đi vào `Vlan20` và bị **`FIN-ACL`** chặn đứng nên `HR-PC1` báo `Request timed out` thay vì `Destination host unreachable`. Chỉ khi tắt tạm cả `HR-ACL` lẫn `FIN-ACL` thì ping mới nhận `4/4 Reply`, và bật lại thì bị chặn ngay lập tức.
+
+14. **Nhóm phát hiện hạn chế nào của phần mềm Cisco Packet Tracer 9.0 khi triển khai ACL trên Switch Catalyst 3560?**
+    * *Trả lời:* Trên Catalyst 3560 (IOS `12.2(37)SE1`) trong Packet Tracer, lệnh `ip access-group` gắn trên SVI (`interface Vlan10/20/99`) hoạt động chính xác trên RAM nhưng có bug không được lưu xuống NVRAM khi reload tệp `.pkt`. Nhóm đã khắc phục bằng tệp kịch bản nạp nhanh `Configs/APPLY-SVI-ACL-ON-OPEN.txt` và xác minh đầy đủ qua cả Realtime Mode lẫn Simulation Mode (xuất hiện dấu X đỏ và dòng khớp luật `HR-ACL` ở Layer 3).

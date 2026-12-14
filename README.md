@@ -5,7 +5,7 @@
 
 ![Cisco Packet Tracer](https://img.shields.io/badge/Cisco%20Packet%20Tracer-9.0%2B-1E90FF?style=for-the-badge&logo=cisco)
 ![Network Security](https://img.shields.io/badge/Bảo%20Mật%20Mạng-VLAN%20%7C%20ACL%20%7C%20SSHv2%20%7C%20NAT-FF4500?style=for-the-badge)
-![Status](https://img.shields.io/badge/Trạng%20Thái-Hoàn%20Thành%20v1%20Core%20%26%20NAT-32CD32?style=for-the-badge)
+![Status](https://img.shields.io/badge/Trạng%20Thái-Hoàn%20Thành%20FINAL%20(13%2F13%20PASS)-15803D?style=for-the-badge)
 
 ---
 
@@ -38,6 +38,7 @@ Dự án tập trung thiết kế và triển khai một hạ tầng mạng hoà
 ```text
 ├── Configs/                             # Kịch bản lệnh CLI đã chuẩn hóa theo thiết bị Nhóm 8
 │   ├── CORE-SW-Nhom8.txt                # Cấu hình Switch L3 (VLAN, SVI, Trunk, ACL, SSH, Uplink Fa0/24)
+│   ├── APPLY-SVI-ACL-ON-OPEN.txt        # Script 10 dòng nạp lại SVI ACL trên 3560 sau khi mở .pkt (khắc phục bug PT)
 │   ├── EdgeRouter-Nhom8.txt             # Cấu hình Router biên (Inside/Outside, Static Route, NAT/PAT)
 │   ├── ISP-Internet.txt                 # Cấu hình Router ISP (Gi0/0, Loopback0 8.8.8.8)
 │   ├── Access-SW1-Nhom8.txt             # Cấu hình Access Switch 1 (VLAN 10 HR, VLAN 20 Finance)
@@ -55,16 +56,20 @@ Dự án tập trung thiết kế và triển khai một hạ tầng mạng hoà
 │   ├── report/                          # Báo cáo kỹ thuật, bản thảo, slide & kịch bản demo
 │   │   ├── BAN_THAO_CHUONG_1_CHUONG_2.md
 │   │   ├── BAN_THAO_CHUONG_3.md
+│   │   ├── CHUONG_4_5_LATEX_FOR_LETX.tex
 │   │   ├── BaoCao_KyThuat_Nhom8_TV3.docx
 │   │   ├── Slide_BaoVe_Nhom8.pptx
 │   │   └── KICH_BAN_DEMO_VA_QA.md
 │   └── qa/                              # Kiểm thử QA, báo lỗi & ảnh minh chứng
-│       ├── TEST_MATRIX_NHOM8.md         # Ma trận kiểm thử T01–T13 trên Packet Tracer 9.0.1
-│       ├── QA_ISSUES_FOR_TV1_TV2.md     # Báo cáo lỗi phát hiện trên v1 & lệnh sửa v2
-│       ├── Screenshots.md               # Bộ 32 ảnh minh chứng thực tế
-│       └── evidence/                    # Thư mục chứa 32 ảnh minh chứng kiểm thử gốc (PNG)
+│       ├── TEST_MATRIX_NHOM8.md         # Ma trận nghiệm thu T01–T13 (13/13 PASS)
+│       ├── QA_ISSUES_FOR_TV1_TV2.md     # Nhật ký lỗi đợt 1 (BUG-01..05 đã đóng) & PT-BUG-3560
+│       ├── Screenshots.md               # Tổng hợp ảnh minh chứng Đợt 1 & Đợt 2
+│       ├── evidence/                    # 32 ảnh Audit đợt 1 (bản v1)
+│       └── evidence_v2/                 # 13 ảnh Nghiệm thu đợt 2 (bản FINAL — 13/13 PASS)
 ├── NETWORK SECURITY.pkt                 # File mô phỏng Cisco Packet Tracer gốc
-├── NETWORK_NHOM8_v1_Core.pkt            # File mô phỏng hoàn thiện bản v1 của Nhóm 8 (Đã có Router & NAT)
+├── NETWORK_NHOM8_v1_Core.pkt            # Bản v1 (TV1: Core, EdgeRouter, ISP & NAT/PAT)
+├── NETWORK_NHOM8_v2_Security.pkt        # Bản v2 (TV2: AccessSW, ACL 2 chiều, SSHv2, DNS/HTTP/FTP)
+├── NETWORK_NHOM8_FINAL.pkt              # Bản chốt cuối cùng (TV3 nghiệm thu 13/13 PASS)
 ├── README.md                            # Tài liệu giới thiệu tổng quan dự án
 └── Thiết kế mạng nhóm 8.pdf             # Đề cương yêu cầu và kịch bản thiết kế của Nhóm 8
 ```
@@ -175,35 +180,35 @@ Các file sơ đồ định dạng XML mở được trực tiếp trên [draw.i
 
 ---
 
-## 7. Kịch Bản Kiểm Thử Hệ Thống (Cập nhật kết quả Audit đợt 1 trên `v1`)
+## 7. Kịch Bản Kiểm Thử Hệ Thống (Nghiệm thu FINAL — 13/13 PASS)
 
-> Kết quả thực đo trực tiếp trên Cisco Packet Tracer 9.0.1 với `NETWORK_NHOM8_v1_Core.pkt` (30/11/2026). Chi tiết từng ca và ảnh minh chứng xem tại [`docs/qa/TEST_MATRIX_NHOM8.md`](docs/qa/TEST_MATRIX_NHOM8.md) và [`docs/qa/QA_ISSUES_FOR_TV1_TV2.md`](docs/qa/QA_ISSUES_FOR_TV1_TV2.md).
+> Kết quả thực đo trực tiếp trên Cisco Packet Tracer `9.0.1` với `NETWORK_NHOM8_FINAL.pkt` (14/12/2026) sau khi TV2 khắc phục toàn bộ `BUG-01..BUG-05`. Chi tiết đối chiếu Đợt 1 (`v1`) → Đợt 2 (`FINAL`) và trọn bộ ảnh minh chứng xem tại [`docs/qa/TEST_MATRIX_NHOM8.md`](docs/qa/TEST_MATRIX_NHOM8.md) và [`docs/qa/Screenshots.md`](docs/qa/Screenshots.md).
 
-| ID | Kịch Bản Kiểm Thử | Lệnh Kiểm Tra / Thao Tác | Kết Quả Mong Đợi | Trạng Thái (`v1`) |
+| ID | Kịch Bản Kiểm Thử | Lệnh Kiểm Tra / Thao Tác | Kết Quả Thực Đo (`FINAL`) | Trạng Thái |
 |:---:|---|---|---|:---:|
-| T01 | Các PC trong cùng VLAN kết nối với nhau | `ping 192.168.10.20` từ `HR-PC1` (`192.168.10.10`) | Thành công 100% (`Reply from...`) | ✅ PASS (4/4) |
-| T02 | Nhân viên HR truy cập máy phòng Finance | `ping 192.168.20.10` từ `HR-PC1` | **Bị chặn 100%** do `HR-ACL` | ❌ FAIL *(SVI Vlan10 chưa gắn ACL — chờ v2)* |
-| T03 | Nhân viên Finance truy cập máy phòng HR | `ping 192.168.10.10` từ `FIN-PC1` | **Bị chặn 100%** do `FIN-ACL` | ❌ FAIL *(SVI Vlan20 chưa gắn ACL — chờ v2)* |
-| T04 | Nhân viên Finance truy cập mạng IT | `ping 192.168.30.10` từ `FIN-PC1` | **Bị chặn 100%** theo đề cương | ❌ FAIL *(thiếu rule chặn IT & chưa gắn SVI — chờ v2)* |
-| T05 | Truy cập dịch vụ Server nội bộ (HTTP/FTP/DNS) | `http://192.168.50.12`, `ftp 192.168.50.12`, DNS từ `IT-PC1` | HTTP, FTP, DNS hoạt động đủ | ⚠️ FAIL tổng hợp *(HTTP/FTP PASS; DNS đang OFF)* |
-| T06 | Attacker cố ping quét mạng nội bộ & Server | `ping 192.168.50.12` từ `ATTACKER-PC` | **Bị chặn 100%** do `BLOCK-ATTACKER` | ❌ FAIL *(SVI Vlan99 chưa gắn ACL — chờ v2)* |
-| T07 | Cô lập chiều ngược: Nội bộ → Attacker | `ping 192.168.99.10` từ `IT-PC1` | **Bị chặn 100%** (cô lập hai chiều) | ❌ FAIL *(chưa chặn chiều vào VLAN 99 — chờ v2)* |
-| T08 | IT & Management kết nối quản trị SSH | `ssh -l ITADMIN 192.168.30.1` & `.40.1` | Đăng nhập thành công `CoreSW-Nhom8#` | ✅ PASS |
-| T09 | Finance & Attacker thử SSH/Telnet vào CoreSW | `ssh` / `telnet` từ `FIN-PC1`, `ATTACKER-PC` | **Bị từ chối** (`Connection refused`) | ✅ PASS |
-| T10 | Truy cập Internet & bảng dịch địa chỉ NAT/PAT | `ping 8.8.8.8` + `show ip nat translations` | Ping thông; dịch `192.168.30.10 -> 203.0.113.2` | ✅ PASS |
-| T11 | Attacker cố truy cập ra Internet | `ping 8.8.8.8` từ `ATTACKER-PC` | **Bị chặn 100%** (ngoài ACL NAT) | ✅ PASS (4/4 lost) |
-| T12–T13 | Simulation Mode (PDU dấu X đỏ) & Bật/tắt ACL | Simulation Mode (`Shift+S`) + toggle `HR-ACL` | Gói tin xuất hiện dấu X đỏ tại CoreSW | ⏳ Chờ bản `v2` (sau khi gắn ACL vào SVI) |
+| T01 | Các PC trong cùng VLAN kết nối với nhau | `ping 192.168.10.20` từ `HR-PC1` (`192.168.10.10`) | Thành công **4/4** (`0% loss`, `TTL=128`) | ✅ PASS |
+| T02 | Nhân viên HR truy cập máy phòng Finance | `ping 192.168.20.10` từ `HR-PC1` | **Bị chặn 100%** (`Destination host unreachable`, `HR-ACL: 4 match(es)`) | ✅ PASS |
+| T03 | Nhân viên Finance truy cập máy phòng HR | `ping 192.168.10.10` từ `FIN-PC1` | **Bị chặn 100%** (`Destination host unreachable`, `FIN-ACL: 4 match(es)`) | ✅ PASS |
+| T04 | Nhân viên Finance truy cập mạng IT | `ping 192.168.30.10` từ `FIN-PC1` | **Bị chặn 100%** (`Destination host unreachable`, `FIN-ACL: 4 match(es)`) | ✅ PASS |
+| T05 | Truy cập dịch vụ Server nội bộ (DNS/HTTP/FTP) | `nslookup portal.nhom8.internal`, Web Browser, `ftp 192.168.50.12` | DNS trả `.50.12`; Web hiện **HE THONG MANG NOI BO - NHOM 8**; FTP đăng nhập OK | ✅ PASS |
+| T06 | Attacker cố ping quét mạng nội bộ & Server | `ping 192.168.50.12` từ `ATTACKER-PC` | **Bị chặn 100%** (`BLOCK-ATTACKER: 8 match(es)`) | ✅ PASS |
+| T07 | Cô lập chiều ngược: Nội bộ → Attacker | `ping 192.168.99.10` từ `IT-PC1` | **Bị chặn 100%** (`BLOCK-TO-ATTACKER out: 4 match(es)`) | ✅ PASS |
+| T08 | IT & Management kết nối quản trị SSH | `ssh -l ITADMIN 192.168.30.1` & `.40.1` | Đăng nhập thành công `CoreSW-Nhom8#` (`SSH-MGMT: 4 match(es)`) | ✅ PASS |
+| T09 | Finance & Attacker thử SSH/Telnet vào CoreSW | `ssh` / `telnet` từ `FIN-PC1`, `ATTACKER-PC` | **Bị từ chối** (`% Connection refused by remote host`) | ✅ PASS |
+| T10 | Truy cập Internet & bảng dịch địa chỉ NAT/PAT | `ping 8.8.8.8` + `show ip nat translations` | Ping 4/4 (`TTL=253`); PAT dịch `192.168.30.10 -> 203.0.113.2` | ✅ PASS |
+| T11 | Attacker cố truy cập ra Internet | `ping 8.8.8.8` từ `ATTACKER-PC` | **Bị chặn 100%** (`Destination host unreachable`, 4/4 lost) | ✅ PASS |
+| T12 | Simulation Mode — bắt PDU dấu X đỏ tại CoreSW | Simulation (`Shift+S`) gửi PDU HR→FIN & Attacker→Server | Xuất hiện **dấu X đỏ** tại `CoreSW-Nhom8`; Layer 3 ghi rõ `HR-ACL deny and dropped` | ✅ PASS |
+| T13 | Kiểm chứng bật/tắt ACL (3 trạng thái) | Tắt `HR-ACL` (timeout do `FIN-ACL`) → tắt cả 2 (4/4 OK) → bật lại (chặn) | Chứng minh rõ bảo vệ 2 chiều độc lập và hiệu lực tức thì của ACL | ✅ PASS |
 
 ---
 
 ## 8. Hướng Dẫn Sử Dụng & Mở Mô Phỏng
 
-1. **Yêu cầu môi trường:** Đã cài đặt **Cisco Packet Tracer** (khuyến nghị phiên bản 8.2 hoặc 9.0 trở lên).
-2. **Mở file mô phỏng:** Mở trực tiếp file [`NETWORK_NHOM8_v1_Core.pkt`](NETWORK_NHOM8_v1_Core.pkt) trong Packet Tracer.
-3. **Cách nạp cấu hình mới qua CLI (nếu cần cấu hình lại từ đầu):**
-   * Mở tab **CLI** của từng thiết bị tương ứng.
-   * Copy toàn bộ nội dung trong các file text tại thư mục [`Configs/`](Configs/) và dán (Paste) vào cửa sổ dòng lệnh.
-   * Chạy lệnh `write memory` để lưu lại cấu hình vào bộ nhớ NVRAM.
+1. **Yêu cầu môi trường:** Đã cài đặt **Cisco Packet Tracer `9.0.1`** (khuyến nghị bản 9.0 trở lên).
+2. **Mở file mô phỏng chốt cuối:** Mở trực tiếp file [`NETWORK_NHOM8_FINAL.pkt`](NETWORK_NHOM8_FINAL.pkt) trong Packet Tracer.
+3. **Bước kích hoạt SVI ACL sau khi mở file (Bắt buộc trên Packet Tracer 8.x/9.0):** Do bug của Packet Tracer trên Catalyst 3560 không lưu lệnh `ip access-group` trên cổng SVI khi reload `.pkt`, hãy mở tab CLI của `CoreSW-Nhom8`, copy-paste 10 dòng lệnh trong [`Configs/APPLY-SVI-ACL-ON-OPEN.txt`](Configs/APPLY-SVI-ACL-ON-OPEN.txt) để kích hoạt đầy đủ 4 liên kết SVI ACL (mất ~3 giây).
+4. **Cách nạp cấu hình mới qua CLI (nếu cần dựng lại từ đầu):**
+   * Mở tab **CLI** của từng thiết bị tương ứng, copy nội dung file tương ứng trong [`Configs/`](Configs/) dán vào và chạy `write memory`.
 
 ---
 

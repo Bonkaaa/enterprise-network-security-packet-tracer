@@ -1,0 +1,23 @@
+! =====================================================================
+! SCRIPT NAP LAI ACL TREN CONG SVI CUA CoreSW-Nhom8 KHI MO FILE .PKT
+! =====================================================================
+! Ly do: Cisco Packet Tracer 8.x/9.0.1 co bug tren Catalyst 3560 (IOS
+! 12.2(37)SE1): lenh "ip access-group" gan tren SVI (interface VlanX)
+! hoat dong binh thuong tren RAM nhung KHONG duoc luu vao startup-config
+! khi dong/mo lai file .pkt.
+!
+! Huong dan truoc khi kiem thu hoac Live Demo bao ve do an:
+! 1. Mo file NETWORK_NHOM8_FINAL.pkt bang Cisco Packet Tracer 9.0.1.
+! 2. Mo tab CLI cua CoreSW-Nhom8, nhan Enter.
+! 3. Copy toan bo 10 dong lenh duoi day -> bam nut Paste -> nhan Enter.
+! =====================================================================
+enable
+configure terminal
+interface Vlan10
+ ip access-group HR-ACL in
+interface Vlan20
+ ip access-group FIN-ACL in
+interface Vlan99
+ ip access-group BLOCK-ATTACKER in
+ ip access-group BLOCK-TO-ATTACKER out
+end
