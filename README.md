@@ -43,18 +43,26 @@ Dự án tập trung thiết kế và triển khai một hạ tầng mạng hoà
 │   ├── Access-SW1-Nhom8.txt             # Cấu hình Access Switch 1 (VLAN 10 HR, VLAN 20 Finance)
 │   └── Access-SW2-Nhom8.txt             # Cấu hình Access Switch 2 (IT, Mgmt, Servers, Attacker)
 ├── docs/                                # Tài liệu thiết kế, sơ đồ, kiểm thử QA và báo cáo
-│   ├── PROJECT_PLAN.md                  # Kế hoạch triển khai tổng thể & lộ trình 4 tuần của nhóm
-│   ├── PLAN_THANH_VIEN_1.md             # Kế hoạch chi tiết của Trưởng nhóm (Core Network & Routing)
-│   ├── PLAN_THANH_VIEN_3.md             # Kế hoạch chi tiết của TV3 (QA, Testing, Báo cáo & Slide)
-│   ├── TEST_MATRIX_NHOM8.md             # Ma trận kiểm thử thực đo đợt 1 (T01–T13) trên Packet Tracer 9.0.1
-│   ├── QA_ISSUES_FOR_TV1_TV2.md         # Báo cáo lỗi phát hiện trên bản v1 & bộ lệnh sửa cho bản v2
-│   ├── KICH_BAN_DEMO_VA_QA.md           # Kịch bản thuyết trình, Live Demo 5 phút & 12 câu hỏi vấn đáp
-│   ├── Screenshots.md                   # Bộ 32 ảnh minh chứng thực tế chụp từ Packet Tracer 9.0.1
-│   ├── BaoCao_KyThuat_Nhom8_TV3.docx    # Báo cáo kỹ thuật Word (hoàn chỉnh Chương 4–5 + khung Chương 1–3)
-│   ├── Slide_BaoVe_Nhom8.pptx           # Slide thuyết trình bảo vệ đồ án (17 slide 16:9)
-│   ├── evidence/                        # Thư mục chứa 32 ảnh minh chứng kiểm thử gốc (PNG)
-│   ├── SoDo_1_Topology_TongThe.drawio   # Sơ đồ kiến trúc mạng tổng thể 3 tầng (draw.io)
-│   └── SoDo_2_LuongDuLieu.drawio        # Sơ đồ luồng định tuyến và các vùng kiểm soát bảo mật (draw.io)
+│   ├── README.md                        # Mục lục điều hướng tài liệu trong docs/
+│   ├── plans/                           # Kế hoạch tổng thể & chi tiết từng thành viên
+│   │   ├── PROJECT_PLAN.md              # Kế hoạch triển khai tổng thể & lộ trình 4 tuần
+│   │   ├── PLAN_THANH_VIEN_1.md         # Kế hoạch TV1 (Core Network & Routing)
+│   │   ├── PLAN_THANH_VIEN_2.md         # Kế hoạch TV2 (Security, ACL, SSH & Services)
+│   │   └── PLAN_THANH_VIEN_3.md         # Kế hoạch TV3 (QA, Testing, Báo cáo & Slide)
+│   ├── diagrams/                        # Sơ đồ kiến trúc & luồng dữ liệu (draw.io)
+│   │   ├── SoDo_1_Topology_TongThe.drawio
+│   │   └── SoDo_2_LuongDuLieu.drawio
+│   ├── report/                          # Báo cáo kỹ thuật, bản thảo, slide & kịch bản demo
+│   │   ├── BAN_THAO_CHUONG_1_CHUONG_2.md
+│   │   ├── BAN_THAO_CHUONG_3.md
+│   │   ├── BaoCao_KyThuat_Nhom8_TV3.docx
+│   │   ├── Slide_BaoVe_Nhom8.pptx
+│   │   └── KICH_BAN_DEMO_VA_QA.md
+│   └── qa/                              # Kiểm thử QA, báo lỗi & ảnh minh chứng
+│       ├── TEST_MATRIX_NHOM8.md         # Ma trận kiểm thử T01–T13 trên Packet Tracer 9.0.1
+│       ├── QA_ISSUES_FOR_TV1_TV2.md     # Báo cáo lỗi phát hiện trên v1 & lệnh sửa v2
+│       ├── Screenshots.md               # Bộ 32 ảnh minh chứng thực tế
+│       └── evidence/                    # Thư mục chứa 32 ảnh minh chứng kiểm thử gốc (PNG)
 ├── NETWORK SECURITY.pkt                 # File mô phỏng Cisco Packet Tracer gốc
 ├── NETWORK_NHOM8_v1_Core.pkt            # File mô phỏng hoàn thiện bản v1 của Nhóm 8 (Đã có Router & NAT)
 ├── README.md                            # Tài liệu giới thiệu tổng quan dự án
@@ -118,8 +126,8 @@ Mô hình mạng được xây dựng theo kiến trúc phân tầng chuẩn Cis
 ## 5. Sơ Đồ Kiến Trúc & Luồng Dữ Liệu (draw.io)
 
 Các file sơ đồ định dạng XML mở được trực tiếp trên [draw.io (Diagrams.net)](https://app.diagrams.net/):
-1. **[docs/SoDo_1_Topology_TongThe.drawio](docs/SoDo_1_Topology_TongThe.drawio):** Thể hiện chi tiết sơ đồ mạng phân cấp 3 tầng (Edge, Core, Access), toàn bộ cổng giao tiếp (Port labels), địa chỉ IP Point-to-Point `/30` và vùng VLAN màu sắc trực quan.
-2. **[docs/SoDo_2_LuongDuLieu.drawio](docs/SoDo_2_LuongDuLieu.drawio):** Thể hiện chi tiết luồng dữ liệu hợp lệ đi qua CoreSW và EdgeRouter (NAT Overload) để ra Internet, cũng như cơ chế hủy gói tin tại các ranh giới ACL Inbound khi có truy cập trái phép.
+1. **[docs/diagrams/SoDo_1_Topology_TongThe.drawio](docs/diagrams/SoDo_1_Topology_TongThe.drawio):** Thể hiện chi tiết sơ đồ mạng phân cấp 3 tầng (Edge, Core, Access), toàn bộ cổng giao tiếp (Port labels), địa chỉ IP Point-to-Point `/30` và vùng VLAN màu sắc trực quan.
+2. **[docs/diagrams/SoDo_2_LuongDuLieu.drawio](docs/diagrams/SoDo_2_LuongDuLieu.drawio):** Thể hiện chi tiết luồng dữ liệu hợp lệ đi qua CoreSW và EdgeRouter (NAT Overload) để ra Internet, cũng như cơ chế hủy gói tin tại các ranh giới ACL Inbound khi có truy cập trái phép.
 
 ---
 
@@ -169,7 +177,7 @@ Các file sơ đồ định dạng XML mở được trực tiếp trên [draw.i
 
 ## 7. Kịch Bản Kiểm Thử Hệ Thống (Cập nhật kết quả Audit đợt 1 trên `v1`)
 
-> Kết quả thực đo trực tiếp trên Cisco Packet Tracer 9.0.1 với `NETWORK_NHOM8_v1_Core.pkt` (30/11/2026). Chi tiết từng ca và ảnh minh chứng xem tại [`docs/TEST_MATRIX_NHOM8.md`](docs/TEST_MATRIX_NHOM8.md) và [`docs/QA_ISSUES_FOR_TV1_TV2.md`](docs/QA_ISSUES_FOR_TV1_TV2.md).
+> Kết quả thực đo trực tiếp trên Cisco Packet Tracer 9.0.1 với `NETWORK_NHOM8_v1_Core.pkt` (30/11/2026). Chi tiết từng ca và ảnh minh chứng xem tại [`docs/qa/TEST_MATRIX_NHOM8.md`](docs/qa/TEST_MATRIX_NHOM8.md) và [`docs/qa/QA_ISSUES_FOR_TV1_TV2.md`](docs/qa/QA_ISSUES_FOR_TV1_TV2.md).
 
 | ID | Kịch Bản Kiểm Thử | Lệnh Kiểm Tra / Thao Tác | Kết Quả Mong Đợi | Trạng Thái (`v1`) |
 |:---:|---|---|---|:---:|

@@ -1,7 +1,7 @@
 # KẾ HOẠCH CHI TIẾT CHO THÀNH VIÊN 3 (QA, TESTING & DOCUMENTATION LEAD)
 ## Vai trò: Kỹ sư Kiểm thử, Soạn thảo Báo cáo & Thuyết trình (QA, Testing & Docs Lead)
 **Đề tài:** Thiết kế và mô phỏng hệ thống mạng doanh nghiệp an toàn sử dụng VLAN, Inter-VLAN Routing và ACL trên Cisco Packet Tracer  
-**Tài liệu tham chiếu:** [`PROJECT_PLAN.md`](PROJECT_PLAN.md) | [`PLAN_THANH_VIEN_1.md`](PLAN_THANH_VIEN_1.md) | File kiểm thử đợt 1: [`NETWORK_NHOM8_v1_Core.pkt`](../NETWORK_NHOM8_v1_Core.pkt)
+**Tài liệu tham chiếu:** [`PROJECT_PLAN.md`](PROJECT_PLAN.md) | [`PLAN_THANH_VIEN_1.md`](PLAN_THANH_VIEN_1.md) | File kiểm thử đợt 1: [`NETWORK_NHOM8_v1_Core.pkt`](../../NETWORK_NHOM8_v1_Core.pkt)
 
 ---
 
@@ -22,8 +22,8 @@ Công việc của bạn gồm **5 Giai đoạn**:
 
 * [x] Cài đặt **Cisco Packet Tracer 9.0.1 (64-bit)** đồng bộ phiên bản với nhóm trưởng (`9.0+`).
 * [x] Fork repo nhóm và tạo nhánh làm việc riêng `feat/tv3-qa-docs` (`origin` trỏ Fork, `upstream` trỏ repo TV1).
-* [x] Rà soát toàn bộ tài liệu thiết kế ([`PROJECT_PLAN.md`](PROJECT_PLAN.md), [`README.md`](../README.md), `Configs/*.txt`) để phát hiện sớm mâu thuẫn chính sách trước khi chạy test.
-* [x] Chuẩn hóa **Ma trận kiểm thử T01–T13** tại [`docs/TEST_MATRIX_NHOM8.md`](TEST_MATRIX_NHOM8.md) và thư mục lưu ảnh chuẩn hóa [`docs/evidence/`](evidence/).
+* [x] Rà soát toàn bộ tài liệu thiết kế ([`PROJECT_PLAN.md`](PROJECT_PLAN.md), [`README.md`](../../README.md), `Configs/*.txt`) để phát hiện sớm mâu thuẫn chính sách trước khi chạy test.
+* [x] Chuẩn hóa **Ma trận kiểm thử T01–T13** tại [`docs/qa/TEST_MATRIX_NHOM8.md`](../qa/TEST_MATRIX_NHOM8.md) và thư mục lưu ảnh chuẩn hóa [`docs/qa/evidence/`](../qa/evidence/).
 
 ---
 
@@ -42,8 +42,8 @@ Công việc của bạn gồm **5 Giai đoạn**:
   * **T09** (Chặn SSH/Telnet trái phép): **PASS** (`FIN-PC1` và `ATTACKER-PC` bị `% Connection refused`).
   * **T10** (Internet & NAT/PAT): **PASS** (`IT-PC1` ping `8.8.8.8` thông 100%, bắt được bảng `show ip nat translations` dịch `192.168.30.10 -> 203.0.113.2`).
   * **T11** (Chặn Attacker ra Internet): **PASS** (mất 4/4 gói).
-* [x] Thu thập đủ **32 ảnh minh chứng sạch** trong [`docs/evidence/`](evidence/) và thay thế bộ ảnh mẫu cũ trong [`docs/Screenshots.md`](Screenshots.md).
-* [x] Lập báo cáo lỗi kèm lệnh sửa cụ thể gửi TV1 & TV2 tại [`docs/QA_ISSUES_FOR_TV1_TV2.md`](QA_ISSUES_FOR_TV1_TV2.md).
+* [x] Thu thập đủ **32 ảnh minh chứng sạch** trong [`docs/qa/evidence/`](../qa/evidence/) và thay thế bộ ảnh mẫu cũ trong [`docs/qa/Screenshots.md`](../qa/Screenshots.md).
+* [x] Lập báo cáo lỗi kèm lệnh sửa cụ thể gửi TV1 & TV2 tại [`docs/qa/QA_ISSUES_FOR_TV1_TV2.md`](../qa/QA_ISSUES_FOR_TV1_TV2.md).
 
 ---
 
@@ -59,8 +59,8 @@ Công việc của bạn gồm **5 Giai đoạn**:
 
 ## GIAI ĐOẠN 3: HOÀN THIỆN BÁO CÁO KỸ THUẬT WORD & XUẤT PDF
 
-* [x] Dựng khung Báo cáo kỹ thuật hoàn chỉnh chuẩn học thuật tại [`docs/BaoCao_KyThuat_Nhom8_TV3.docx`](BaoCao_KyThuat_Nhom8_TV3.docx) (A4, Times New Roman 13pt, lề chuẩn, Trang bìa, Mục lục, Danh mục hình/bảng).
-* [x] Hoàn thiện nội dung **Chương 4 (Kịch bản kiểm thử, kết quả thực đo & phân tích)** chèn ảnh minh chứng thực tế từ `docs/evidence/` và **Chương 5 (Kết luận, đánh giá hạn chế & hướng phát triển)**.
+* [x] Dựng khung Báo cáo kỹ thuật hoàn chỉnh chuẩn học thuật tại [`docs/report/BaoCao_KyThuat_Nhom8_TV3.docx`](../report/BaoCao_KyThuat_Nhom8_TV3.docx) (A4, Times New Roman 13pt, lề chuẩn, Trang bìa, Mục lục, Danh mục hình/bảng).
+* [x] Hoàn thiện nội dung **Chương 4 (Kịch bản kiểm thử, kết quả thực đo & phân tích)** chèn ảnh minh chứng thực tế từ `docs/qa/evidence/` và **Chương 5 (Kết luận, đánh giá hạn chế & hướng phát triển)**.
 * [ ] Điền thông tin trường, khoa, giảng viên và họ tên/MSSV 3 thành viên vào trang bìa.
 * [ ] Nhận bản cuối Chương 1–2 (TV1) và Chương 3 (TV2) ghép vào quyển báo cáo tổng, cập nhật lại ảnh & kết quả đợt 2 sau khi có `v2`.
 * [ ] Rà soát chính tả, cập nhật Mục lục tự động (`Update Field`) trong Word và xuất file PDF nộp bài.
@@ -69,7 +69,7 @@ Công việc của bạn gồm **5 Giai đoạn**:
 
 ## GIAI ĐOẠN 4: HOÀN THIỆN SLIDE, KỊCH BẢN DEMO & TỔNG DUYỆT BẢO VỆ
 
-* [x] Thiết kế bộ Slide thuyết trình 17 trang tại [`docs/Slide_BaoVe_Nhom8.pptx`](Slide_BaoVe_Nhom8.pptx) (tỷ lệ 16:9, tích hợp sơ đồ & ảnh kiểm thử thực tế).
-* [x] Soạn thảo kịch bản thuyết trình, luồng Live Demo 5 phút và bộ 12 câu hỏi vấn đáp tại [`docs/KICH_BAN_DEMO_VA_QA.md`](KICH_BAN_DEMO_VA_QA.md).
+* [x] Thiết kế bộ Slide thuyết trình 17 trang tại [`docs/report/Slide_BaoVe_Nhom8.pptx`](../report/Slide_BaoVe_Nhom8.pptx) (tỷ lệ 16:9, tích hợp sơ đồ & ảnh kiểm thử thực tế).
+* [x] Soạn thảo kịch bản thuyết trình, luồng Live Demo 5 phút và bộ 12 câu hỏi vấn đáp tại [`docs/report/KICH_BAN_DEMO_VA_QA.md`](../report/KICH_BAN_DEMO_VA_QA.md).
 * [ ] Cập nhật slide kết quả kiểm thử sau khi có ảnh Simulation Mode dấu X đỏ từ bản `v2`.
 * [ ] Chép `NETWORK_NHOM8_FINAL.pkt` sang đủ 3 laptop thành viên và tổng duyệt chạy demo trước buổi bảo vệ.

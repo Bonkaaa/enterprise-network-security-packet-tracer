@@ -53,35 +53,49 @@ interface GigabitEthernet0/2
 
 ! === ACLs ===
 
-! HR ACL - Block HR <-> Finance
+! 1. HR ACL - Chan HR -> Finance (gan chieu Inbound tren SVI Vlan10)
 ip access-list extended HR-ACL
  deny ip 192.168.10.0 0.0.0.255 192.168.20.0 0.0.0.255
  permit ip any any
+exit
 !
 interface Vlan10
  ip access-group HR-ACL in
+exit
 
-! Finance ACL - Block Finance <-> HR
+! 2. Finance ACL - Chan Finance -> HR, Finance -> IT va SSH -> Server (gan Inbound tren SVI Vlan20)
 ip access-list extended FIN-ACL
  deny ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255
+ deny ip 192.168.20.0 0.0.0.255 192.168.30.0 0.0.0.255
+ deny tcp 192.168.20.0 0.0.0.255 192.168.50.0 0.0.0.255 eq 22
  permit ip any any
+exit
 !
 interface Vlan20
  ip access-group FIN-ACL in
+exit
 
-! Attacker ACL - Complete Isolation
+! 3. Attacker ACLs - Co lap VLAN 99 hoan toan 2 chieu (Inbound & Outbound tren SVI Vlan99)
 ip access-list extended BLOCK-ATTACKER
  deny ip 192.168.99.0 0.0.0.255 any
+ permit ip any any
+exit
+!
+ip access-list extended BLOCK-TO-ATTACKER
  deny ip any 192.168.99.0 0.0.0.255
  permit ip any any
+exit
 !
 interface Vlan99
  ip access-group BLOCK-ATTACKER in
+ ip access-group BLOCK-TO-ATTACKER out
+exit
 
 ! === Secure SSH Management ===
-ip domain-name enterprise.lab
+ip domain-name nhom8.internal
 username ITADMIN privilege 15 secret Cisco@123
-crypto key generate rsa modulus 1024
+crypto key generate rsa
+! (Tren Catalyst 3560 Packet Tracer, IOS se hoi interactive -> nhap 1024 bit)
 ip ssh version 2
 ip ssh time-out 60
 ip ssh authentication-retries 3
@@ -90,11 +104,13 @@ ip access-list standard SSH-MGMT
  permit 192.168.30.0 0.0.0.255
  permit 192.168.40.0 0.0.0.255
  deny any
+exit
 
 line vty 0 15
  transport input ssh
  login local
  access-class SSH-MGMT in
+exit
 
 ! === Uplink L3 to EdgeRouter-Nhom8 ===
 interface FastEthernet0/24

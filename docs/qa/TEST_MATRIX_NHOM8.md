@@ -4,7 +4,7 @@
 * **Công cụ mô phỏng:** Cisco Packet Tracer `9.0.1.858` (64-bit)
 * **Ngày kiểm thử:** 30/11/2026
 * **Người thực hiện:** Thành viên 3 (QA, Testing & Docs Lead)
-* **Nguyên tắc ghi nhận:** Mọi kết quả dưới đây đều được đo trực tiếp trên Cisco Packet Tracer 9.0.1 và có ảnh minh chứng lưu tại [`docs/evidence/`](evidence/). Trạng thái `PASS` / `FAIL` được chấm **theo đúng chính sách bảo mật mục tiêu của đồ án**, không tự ý sửa thành `PASS` khi phát hiện lỗ hổng cấu hình.
+* **Nguyên tắc ghi nhận:** Mọi kết quả dưới đây đều được đo trực tiếp trên Cisco Packet Tracer 9.0.1 và có ảnh minh chứng lưu tại [`docs/qa/evidence/`](evidence/). Trạng thái `PASS` / `FAIL` được chấm **theo đúng chính sách bảo mật mục tiêu của đồ án**, không tự ý sửa thành `PASS` khi phát hiện lỗ hổng cấu hình.
 
 ---
 
@@ -52,4 +52,4 @@
   * **FAIL:** **6 / 11** (`T02`, `T03`, `T04`, `T05`, `T06`, `T07`) — Toàn bộ thuộc hạng mục bảo mật ACL trên SVI và dịch vụ máy chủ (phạm vi hoàn thiện bản `v2` của TV2).
 * **Số ca đang bị chặn chờ bản `v2` (T12–T13):** 2 ca (Simulation Mode dấu X đỏ & kiểm chứng bật/tắt ACL).
 
-> **Kết luận QA đợt 1:** File `NETWORK_NHOM8_v1_Core.pkt` **đạt yêu cầu bàn giao tầng hạ tầng Core & NAT/PAT**, nhưng **chưa đạt điều kiện bảo mật để chốt nộp đồ án**. Chi tiết lỗi và câu lệnh sửa chuẩn đã được tổng hợp tại [`docs/QA_ISSUES_FOR_TV1_TV2.md`](QA_ISSUES_FOR_TV1_TV2.md).
+> **Kết luận QA đợt 1:** File `NETWORK_NHOM8_v1_Core.pkt` **đạt yêu cầu bàn giao tầng hạ tầng Core & NAT/PAT**, nhưng **chưa đạt điều kiện bảo mật để chốt nộp đồ án**. Chi tiết lỗi và câu lệnh sửa chuẩn đã được tổng hợp tại [`docs/qa/QA_ISSUES_FOR_TV1_TV2.md`](QA_ISSUES_FOR_TV1_TV2.md).

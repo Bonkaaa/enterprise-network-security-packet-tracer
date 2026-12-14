@@ -1,6 +1,6 @@
 # BỘ ẢNH MINH CHỨNG CẤU HÌNH & KIỂM THỬ — NHÓM 8 (ĐỢT 1: `NETWORK_NHOM8_v1_Core.pkt`)
 
-Toàn bộ ảnh dưới đây được chụp trực tiếp trên **Cisco Packet Tracer 9.0.1** (ngày 30/11/2026) từ file `NETWORK_NHOM8_v1_Core.pkt` và lưu tại thư mục [`docs/evidence/`](evidence/). Chi tiết phân tích PASS/FAIL xem tại [`docs/TEST_MATRIX_NHOM8.md`](TEST_MATRIX_NHOM8.md) và danh sách lỗi cần TV2 khắc phục ở bản `v2` xem tại [`docs/QA_ISSUES_FOR_TV1_TV2.md`](QA_ISSUES_FOR_TV1_TV2.md).
+Toàn bộ ảnh dưới đây được chụp trực tiếp trên **Cisco Packet Tracer 9.0.1** (ngày 30/11/2026) từ file `NETWORK_NHOM8_v1_Core.pkt` và lưu tại thư mục [`docs/qa/evidence/`](evidence/). Chi tiết phân tích PASS/FAIL xem tại [`docs/qa/TEST_MATRIX_NHOM8.md`](TEST_MATRIX_NHOM8.md) và danh sách lỗi cần TV2 khắc phục ở bản `v2` xem tại [`docs/qa/QA_ISSUES_FOR_TV1_TV2.md`](QA_ISSUES_FOR_TV1_TV2.md).
 
 ---
 
