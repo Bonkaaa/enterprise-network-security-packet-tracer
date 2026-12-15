@@ -1,0 +1,262 @@
+% ============================================================================
+% MÃ NGUỒN LATEX CHƯƠNG 4 & CHƯƠNG 5 — THÀNH VIÊN 3 (NGUYỄN HỮU LINH - 20237455)
+% Dùng để dán trực tiếp vào dự án LaTeX chung của Nhóm 8 trên letx.app
+% Lưu ý gói cần có trong preamble: graphicx, float, booktabs, tabularx, xcolor, listings
+% Thư mục ảnh: upload thư mục docs/qa/evidence/ và docs/qa/evidence_v2/ lên letx.app
+% và chỉnh đường dẫn \graphicspath{{docs/qa/}} (hoặc sửa đường dẫn hình tương ứng).
+% ============================================================================
+
+\chapter{KIỂM THỬ HỆ THỐNG, PHÂN TÍCH KẾT QUẢ VÀ ĐÁNH GIÁ QA}
+
+\section{Mục tiêu, môi trường và quy trình kiểm thử hai đợt}
+
+Quá trình kiểm thử độc lập do Thành viên 3 thực hiện nhằm xác minh đầy đủ các yêu cầu kết nối nội bộ, định tuyến liên VLAN, dịch vụ ứng dụng, bảo mật mặt phẳng quản trị, cô lập vùng nghi nhiễm và biên dịch NAT/PAT. Toàn bộ phép thử được thực thi trên phần mềm \textbf{Cisco Packet Tracer phiên bản 9.0.1.858 (64-bit)} theo quy trình kiểm thử hai đợt:
+
+\begin{itemize}
+    \item \textbf{Đợt 1 -- Kiểm thử đánh giá hiện trạng (Audit bản \texttt{v1}, ngày 30/11/2026):} Thực hiện trên tệp \texttt{NETWORK\_NHOM8\_v1\_Core.pkt}. Kết quả xác nhận hạ tầng lõi, quản trị SSHv2 và NAT/PAT đạt \textbf{5/11 kịch bản} (\texttt{T01, T08, T09, T10, T11}), đồng thời phát hiện 5 lỗi kỹ thuật (\texttt{BUG-01} đến \texttt{BUG-05}) cần Thành viên 2 khắc phục ở bản \texttt{v2}: thiếu lệnh gắn \texttt{ip access-group} trên các SVI, thiếu luật chặn \texttt{Finance $\rightarrow$ IT}, thiếu luật lọc chiều vào \texttt{VLAN 99}, dịch vụ DNS đang tắt và chưa đồng bộ hostname \texttt{AccessSW1/2-Nhom8}.
+    \item \textbf{Đợt 2 -- Kiểm thử nghiệm thu cuối (Nghiệm thu bản \texttt{v2} $\rightarrow$ \texttt{FINAL}, ngày 14/12/2026):} Thực hiện trên tệp \texttt{NETWORK\_NHOM8\_v2\_Security.pkt} sau khi Thành viên 2 hoàn thiện toàn bộ bản vá, sau đó chốt thành tệp bàn giao \texttt{NETWORK\_NHOM8\_FINAL.pkt}. Kết quả đạt \textbf{13/13 kịch bản PASS (100\%)}, bao gồm cả kiểm chứng gói tin ở chế độ \textit{Simulation Mode} và kiểm chứng bật/tắt ACL ba trạng thái.
+\end{itemize}
+
+\subsection*{Lưu ý kỹ thuật về lỗi lưu SVI ACL trên Cisco Packet Tracer (\texttt{PT-BUG-3560})}
+
+Trong quá trình kiểm thử chuyển giao giữa các máy tính, nhóm xác minh một lỗi cố hữu của trình mô phỏng Cisco Packet Tracer (8.x/9.0) trên dòng Switch Layer 3 Catalyst 3560 (\texttt{IOS 12.2(37)SE1}): câu lệnh \texttt{ip access-group <NAME> in/out} gắn trên giao diện ảo SVI (\texttt{interface Vlan10, Vlan20, Vlan99}) hoạt động hoàn toàn chính xác trên RAM nhưng không được ghi vào tệp cấu hình khởi động khi lưu và mở lại tệp \texttt{.pkt}. Để bảo đảm khả năng tái hiện ổn định khi kiểm thử và trình diễn bảo vệ, nhóm đã đóng gói kịch bản nạp nhanh 10 dòng lệnh tại \texttt{Configs/APPLY-SVI-ACL-ON-OPEN.txt}:
+
+\begin{lstlisting}[basicstyle=\ttfamily\small, frame=single, breaklines=true]
+enable
+configure terminal
+interface Vlan10
+ ip access-group HR-ACL in
+interface Vlan20
+ ip access-group FIN-ACL in
+interface Vlan99
+ ip access-group BLOCK-ATTACKER in
+ ip access-group BLOCK-TO-ATTACKER out
+end
+\end{lstlisting}
+
+\section{Ma trận tổng hợp kết quả kiểm thử nghiệm thu (T01 -- T13)}
+
+Bảng~\ref{tab:test-matrix-final} đối chiếu kết quả thực đo giữa Đợt 1 (\texttt{v1}) và Đợt 2 (\texttt{FINAL}) cho toàn bộ 13 kịch bản kiểm thử chuẩn hóa của Nhóm 8.
+
+\begin{table}[H]
+\centering
+\caption{Ma trận tổng hợp kết quả kiểm thử hệ thống Nhóm 8 (Đợt 1 \texttt{v1} $\rightarrow$ Đợt 2 \texttt{FINAL})}
+\label{tab:test-matrix-final}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabularx}{\textwidth}{|c|p{3.4cm}|p{2.9cm}|c|X|c|}
+\hline
+\textbf{ID} & \textbf{Kịch bản kiểm thử} & \textbf{Nguồn $\rightarrow$ Đích} & \textbf{Đợt 1} & \textbf{Kết quả thực đo Đợt 2 (\texttt{FINAL})} & \textbf{Kết luận} \\
+\hline
+T01 & Ping nội bộ cùng VLAN HR & \texttt{HR-PC1} $\rightarrow$ \texttt{HR-PC2} (.10.20) & PASS & Nhận 4/4 reply, 0\% loss (\texttt{TTL=128}) & \textbf{PASS} \\
+\hline
+T02 & Chặn HR $\rightarrow$ Finance & \texttt{HR-PC1} $\rightarrow$ \texttt{FIN-PC1} (.20.10) & FAIL & \texttt{Destination host unreachable} (4/4 mất; \texttt{HR-ACL}: 4 matches) & \textbf{PASS} \\
+\hline
+T03 & Chặn Finance $\rightarrow$ HR & \texttt{FIN-PC1} $\rightarrow$ \texttt{HR-PC1} (.10.10) & FAIL & \texttt{Destination host unreachable} (4/4 mất; \texttt{FIN-ACL}: 4 matches) & \textbf{PASS} \\
+\hline
+T04 & Chặn Finance $\rightarrow$ IT & \texttt{FIN-PC1} $\rightarrow$ \texttt{IT-PC1} (.30.10) & FAIL & \texttt{Destination host unreachable} (4/4 mất; \texttt{FIN-ACL}: 4 matches) & \textbf{PASS} \\
+\hline
+T05 & Dịch vụ Server VLAN 50 (DNS/HTTP/FTP) & \texttt{IT-PC1} $\rightarrow$ .50.11 / .50.12 & FAIL & \texttt{nslookup portal.nhom8.internal} $\rightarrow$ .50.12; Web hiện cổng thông tin Nhóm 8; FTP đăng nhập OK & \textbf{PASS} \\
+\hline
+T06 & Cô lập Attacker $\rightarrow$ Nội bộ/Server & \texttt{ATTACKER} $\rightarrow$ .50.12 & FAIL & \texttt{Destination host unreachable} (4/4 mất; \texttt{BLOCK-ATTACKER}: 8 matches) & \textbf{PASS} \\
+\hline
+T07 & Cô lập chiều ngược: Nội bộ $\rightarrow$ Attacker & \texttt{IT-PC1} $\rightarrow$ .99.10 & FAIL & \texttt{Destination host unreachable} (4/4 mất; \texttt{BLOCK-TO-ATTACKER}: 4 matches) & \textbf{PASS} \\
+\hline
+T08 & SSHv2 hợp lệ từ IT \& Mgmt & \texttt{IT-PC1}/\texttt{MGMT-PC1} $\rightarrow$ CoreSW & PASS & Đăng nhập thành công \texttt{CoreSW-Nhom8\#} (\texttt{SSH-MGMT}: 4 matches) & \textbf{PASS} \\
+\hline
+T09 & Từ chối SSH \& Telnet trái phép & \texttt{FIN-PC1}/\texttt{ATTACKER} $\rightarrow$ CoreSW & PASS & \texttt{\% Connection refused by remote host} cho cả SSH và Telnet & \textbf{PASS} \\
+\hline
+T10 & Truy cập Internet \& NAT/PAT & \texttt{IT-PC1} $\rightarrow$ \texttt{8.8.8.8} & PASS & Ping 4/4 (\texttt{TTL=253}); PAT dịch \texttt{192.168.30.10} $\rightarrow$ \texttt{203.0.113.2} & \textbf{PASS} \\
+\hline
+T11 & Chặn Attacker ra Internet & \texttt{ATTACKER} $\rightarrow$ \texttt{8.8.8.8} & PASS & \texttt{Destination host unreachable} (4/4 mất, chặn bởi ACL \& NAT) & \textbf{PASS} \\
+\hline
+T12 & Simulation Mode -- PDU dấu X đỏ & HR$\rightarrow$FIN \& Attacker$\rightarrow$Server & Chờ v2 & Xuất hiện dấu X đỏ tại \texttt{CoreSW-Nhom8}; Layer 3 ghi rõ \texttt{HR-ACL deny and dropped} & \textbf{PASS} \\
+\hline
+T13 & Kiểm chứng bật/tắt ACL 3 trạng thái & \texttt{HR-PC1} $\rightarrow$ \texttt{FIN-PC1} & Chờ v2 & Tắt 1 chiều: \texttt{Request timed out}; tắt 2 chiều: 4/4 Reply; bật lại: chặn 100\% & \textbf{PASS} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Phân tích chi tiết kết quả kiểm thử và ảnh minh chứng}
+
+\subsection{Xác minh hạ tầng cơ sở và kết nối cùng VLAN (T01)}
+
+Kiểm tra cấu hình trên \texttt{CoreSW-Nhom8}, \texttt{AccessSW1-Nhom8} và \texttt{AccessSW2-Nhom8} xác nhận đầy đủ 6 VLAN (10, 20, 30, 40, 50, 99), hai đường Trunk IEEE 802.1Q (\texttt{Gi0/1}, \texttt{Gi0/2}), bảng định tuyến với tuyến mặc định \texttt{0.0.0.0/0 via 10.0.0.1} và định danh thiết bị đã đồng bộ hoàn toàn. Phép thử \texttt{T01} từ \texttt{HR-PC1} (\texttt{192.168.10.10}) ping \texttt{HR-PC2} (\texttt{192.168.10.20}) đạt 4/4 gói thành công (\texttt{TTL=128}, chuyển mạch trực tiếp ở tầng Layer 2).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{evidence/Hinh4.01_Topology_TongThe.png}
+\caption{Sơ đồ Topology tổng thể 3 tầng của Nhóm 8 trên Cisco Packet Tracer 9.0.1.}
+\label{fig:topology-final}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{evidence_v2/V2_09_AccessSW_Hostnames.png}
+\caption{Xác nhận đồng bộ hostname \texttt{AccessSW1-Nhom8} và \texttt{AccessSW2-Nhom8} ở bản nghiệm thu.}
+\label{fig:access-hostnames}
+\end{figure}
+
+\subsection{Kiểm soát di chuyển ngang giữa các phòng ban (T02, T03, T04)}
+
+Sau khi áp dụng \texttt{HR-ACL} trên \texttt{Vlan10 in} và \texttt{FIN-ACL} trên \texttt{Vlan20 in}, toàn bộ lưu lượng ping từ \texttt{HR-PC1} sang \texttt{FIN-PC1} (\texttt{T02}), từ \texttt{FIN-PC1} sang \texttt{HR-PC1} (\texttt{T03}) và từ \texttt{FIN-PC1} sang \texttt{IT-PC1} (\texttt{T04}) đều bị \texttt{CoreSW-Nhom8} phản hồi ngay \texttt{Destination host unreachable} với tỷ lệ mất gói 100\% (4/4 gói).
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{evidence_v2/V2_01_T02_HR_to_Finance_Blocked.png}
+    \caption{T02: \texttt{HR-PC1} ping \texttt{FIN-PC1} bị chặn 100\% sau khi gắn \texttt{HR-ACL}.}
+    \label{fig:t02-v2}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{evidence_v2/V2_02_T03_T04_Finance_Blocked.png}
+    \caption{T03 \& T04: \texttt{FIN-PC1} bị chặn 100\% khi truy cập HR và IT.}
+    \label{fig:t03-t04-v2}
+\end{minipage}
+\end{figure}
+
+\subsection{Dịch vụ máy chủ nội bộ tại VLAN 50: DNS, HTTP và FTP (T05)}
+
+Trên bản \texttt{FINAL}, dịch vụ DNS trên \texttt{DNS-Server} (\texttt{192.168.50.11}) đã bật và phân giải chính xác tên miền nội bộ \texttt{portal.nhom8.internal} về địa chỉ \texttt{192.168.50.12}. Từ \texttt{IT-PC1}, lệnh \texttt{nslookup} trả về đúng A Record, lệnh \texttt{ftp 192.168.50.12} đăng nhập thành công (\texttt{230- Logged in}), và trình duyệt Web truy cập \texttt{http://portal.nhom8.internal} hiển thị đầy đủ giao diện cổng thông tin \textit{``HE THONG MANG NOI BO - NHOM 8''}.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{evidence_v2/V2_03_T05_DNS_Lookup_FTP.png}
+    \caption{T05: Phân giải tên miền DNS (\texttt{nslookup}) và đăng nhập FTP thành công từ \texttt{IT-PC1}.}
+    \label{fig:t05-dns-ftp}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{evidence_v2/V2_04_T05_HTTP_Portal_Nhom8.png}
+    \caption{T05: Truy cập cổng thông tin nội bộ \texttt{http://portal.nhom8.internal} trên Web Browser.}
+    \label{fig:t05-http}
+\end{minipage}
+\end{figure}
+
+\subsection{Cô lập hoàn toàn phân vùng Attacker VLAN 99 hai chiều (T06, T07, T11)}
+
+Cặp danh sách \texttt{BLOCK-ATTACKER} (\texttt{Vlan99 in}) và \texttt{BLOCK-TO-ATTACKER} (\texttt{Vlan99 out}) bảo đảm cô lập tuyệt đối theo cả hai chiều: \texttt{ATTACKER-PC} (\texttt{192.168.99.10}) bị chặn 100\% khi ping tới \texttt{WEB-Server} (\texttt{192.168.50.12}) lẫn Internet (\texttt{8.8.8.8}); đồng thời ở chiều ngược lại, \texttt{IT-PC1} (\texttt{192.168.30.10}) ping vào \texttt{192.168.99.10} cũng nhận \texttt{Reply from 192.168.30.1: Destination host unreachable} (mất 4/4 gói).
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{evidence_v2/V2_05_T06_T11_Attacker_Blocked_All.png}
+    \caption{T06 \& T11: \texttt{ATTACKER-PC} bị chặn 100\% tới Server nội bộ và Internet \texttt{8.8.8.8}.}
+    \label{fig:t06-t11}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{evidence_v2/V2_06_T07_Internal_to_Attacker_Blocked.png}
+    \caption{T07: Chiều ngược \texttt{IT-PC1} ping \texttt{ATTACKER-PC} bị chặn 100\% bởi \texttt{BLOCK-TO-ATTACKER}.}
+    \label{fig:t07-v2}
+\end{minipage}
+\end{figure}
+
+\subsection{Quản trị SSHv2 phân quyền, truy cập Internet NAT/PAT và bộ đếm ACL (T08, T09, T10)}
+
+Phân quyền quản trị mặt phẳng điều khiển và biên dịch địa chỉ biên hoạt động ổn định qua cả hai đợt kiểm thử: \texttt{IT-PC1} và \texttt{MGMT-PC1} đăng nhập thành công SSHv2 vào \texttt{CoreSW-Nhom8\#}, trong khi \texttt{FIN-PC1} và \texttt{ATTACKER-PC} bị từ chối cả SSH lẫn Telnet (\texttt{\% Connection refused by remote host}). Kết nối Internet từ \texttt{IT-PC1} tới \texttt{8.8.8.8} đạt 4/4 gói (\texttt{TTL=253}), bảng \texttt{show ip nat translations} trên \texttt{EdgeRouter-Nhom8} ghi nhận rõ ánh xạ PAT \texttt{192.168.30.10 $\rightarrow$ 203.0.113.2}. Lệnh \texttt{show ip access-lists} trên \texttt{CoreSW-Nhom8} xác nhận bộ đếm khớp luật tăng đồng bộ trên toàn bộ 5 ACL (\texttt{HR-ACL}: 4, \texttt{FIN-ACL}: 4 + 4, \texttt{BLOCK-ATTACKER}: 8, \texttt{BLOCK-TO-ATTACKER}: 4, \texttt{SSH-MGMT}: 4).
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{evidence_v2/V2_07_T08_T10_IT_SSH_Internet.png}
+    \caption{T08 \& T10: \texttt{IT-PC1} ping \texttt{8.8.8.8} thành công 4/4 và SSHv2 vào \texttt{CoreSW-Nhom8\#}.}
+    \label{fig:t08-t10}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{evidence_v2/V2_08_CoreSW_ACL_Matches.png}
+    \caption{Bộ đếm \texttt{matches} trên toàn bộ 5 ACL của \texttt{CoreSW-Nhom8} (\texttt{show ip access-lists}).}
+    \label{fig:acl-matches}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{evidence/Hinh4.12a_T09_SSH_Telnet_Finance_Denied.png}
+    \caption{T09: \texttt{FIN-PC1} bị từ chối cả SSH lẫn Telnet vào \texttt{CoreSW-Nhom8}.}
+    \label{fig:t09-fin}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{evidence/Hinh4.13b_T10_NAT_Active_Translations.png}
+    \caption{T10: Bảng dịch PAT active trên \texttt{EdgeRouter-Nhom8} (\texttt{192.168.30.10 $\rightarrow$ 203.0.113.2}).}
+    \label{fig:t10-nat}
+\end{minipage}
+\end{figure}
+
+\subsection{Bắt gói tin ở chế độ Simulation Mode và kiểm chứng bật/tắt ACL (T12, T13)}
+
+Chế độ \textit{Simulation Mode} cung cấp bằng chứng trực quan nhất ở mức tầng OSI: khi gửi gói ICMP từ \texttt{HR-PC1} sang \texttt{FIN-PC1} và từ \texttt{ATTACKER-PC} sang \texttt{WEB-Server}, gói tin đi qua Access Switch lên tới \texttt{CoreSW-Nhom8} thì lập tức xuất hiện biểu tượng \textbf{dấu X màu đỏ} (bị hủy). Hộp thoại \textit{PDU Information} tại tầng 3 ghi rõ nguyên nhân: \textit{``The receiving port has an inbound traffic access-list with an ID of HR-ACL... The packet matches the criteria of the following statement: deny ip 192.168.10.0 0.0.0.255 192.168.20.0 0.0.0.255. The packet is denied and dropped.''}
+
+Ở kịch bản \texttt{T13}, phép thử bật/tắt ACL trên \texttt{HR-PC1 $\rightarrow$ FIN-PC1} cho thấy rõ cả ba trạng thái: (1) khi gỡ riêng \texttt{HR-ACL} nhưng giữ \texttt{FIN-ACL}, lệnh ping chuyển sang \texttt{Request timed out} do gói Echo Request đã đi qua được \texttt{Vlan10} nhưng gói Echo Reply vẫn bị \texttt{FIN-ACL} trên \texttt{Vlan20} chặn lại -- chứng minh tính bảo vệ độc lập theo hai chiều; (2) khi gỡ tạm cả hai ACL, ping thông ngay \textbf{4/4 gói} (\texttt{TTL=127}); (3) khi gắn lại cả hai ACL, kết nối lập tức quay về trạng thái bị chặn \texttt{Destination host unreachable}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{evidence_v2/V2_10_T12_Simulation_HR_Fin_RedX.png}
+\caption{T12: Gói tin ICMP từ \texttt{HR-PC1} sang \texttt{FIN-PC1} bị đánh dấu X đỏ tại \texttt{CoreSW-Nhom8}.}
+\label{fig:t12-hr-redx}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{evidence_v2/V2_11_T12_Simulation_PDU_Layer3_Drop.png}
+    \caption{T12: Hộp thoại PDU Information tầng 3 xác nhận \texttt{HR-ACL} từ chối và hủy gói tin.}
+    \label{fig:t12-layer3}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{evidence_v2/V2_13_T13_ACL_Toggle_Proof.png}
+    \caption{T13: Kiểm chứng bật/tắt ACL 3 trạng thái trên \texttt{HR-PC1} (tắt 1 chiều $\rightarrow$ tắt 2 chiều 4/4 $\rightarrow$ bật lại chặn).}
+    \label{fig:t13-toggle}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{evidence_v2/V2_12_T12_Simulation_Attacker_RedX.png}
+\caption{T12: Gói tin ICMP từ \texttt{ATTACKER-PC} sang \texttt{WEB-Server} bị hủy (dấu X đỏ) ngay tại \texttt{CoreSW-Nhom8}.}
+\label{fig:t12-attacker-redx}
+\end{figure}
+
+% ============================================================================
+\chapter{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+
+\section{Đánh giá kết quả đạt được}
+
+Sau hai vòng kiểm thử và hoàn thiện cấu hình trên Cisco Packet Tracer 9.0.1, hệ thống mạng doanh nghiệp an toàn của Nhóm 8 đã đáp ứng toàn diện các mục tiêu đề ra ban đầu với kết quả nghiệm thu \textbf{13/13 kịch bản đạt (100\%)}:
+
+\begin{itemize}
+    \item \textbf{Kiến trúc 3 tầng chuẩn mực và quy hoạch IP rõ ràng:} 6 VLAN tách biệt theo chức năng cùng 2 liên kết định tuyến điểm-điểm \texttt{/30} đáp ứng dư địa mở rộng cho doanh nghiệp 100--200 nhân viên.
+    \item \textbf{Định tuyến lõi và biên vận hành tin cậy:} SVI Layer 3 trên \texttt{CoreSW-Nhom8}, tuyến tĩnh hai chiều và NAT/PAT Overload trên \texttt{EdgeRouter-Nhom8} giúp các phòng ban hợp lệ truy cập Internet \texttt{8.8.8.8} ổn định, đồng thời loại trừ hoàn toàn \texttt{VLAN 99}.
+    \item \textbf{Chính sách an ninh thực thi chính xác cả hai chiều:} Ngăn chặn triệt để di chuyển ngang (\texttt{HR $\leftrightarrow$ Finance}, \texttt{Finance $\rightarrow$ IT}), cô lập hai chiều \texttt{VLAN 99} (\texttt{BLOCK-ATTACKER in} và \texttt{BLOCK-TO-ATTACKER out}), phân quyền quản trị SSHv2 chặt chẽ qua \texttt{SSH-MGMT} và vô hiệu hóa hoàn toàn Telnet.
+    \item \textbf{Quy trình QA bài bản:} Kiểm thử hai đợt đã phát hiện, đóng toàn bộ 5 lỗi cấu hình (\texttt{BUG-01..05}) và xây dựng biện pháp khắc phục lỗi phần mềm mô phỏng \texttt{PT-BUG-3560} kèm bằng chứng \textit{Realtime Mode} và \textit{Simulation Mode} minh bạch.
+\end{itemize}
+
+\section{Những hạn chế của mô hình hiện tại}
+
+\begin{enumerate}
+    \item \textbf{Bộ lọc ACL không trạng thái (Stateless):} Extended ACL chỉ kiểm tra tiêu đề gói tin độc lập ở tầng 3/4, không theo dõi trạng thái phiên hay kiểm tra sâu tầng ứng dụng (DPI), chưa thể thay thế tường lửa thế hệ mới (NGFW).
+    \item \textbf{Thiếu dự phòng sẵn sàng cao (Single Point of Failure):} Mô hình chỉ dùng một Core Switch, một Edge Router và một đường truyền ISP duy nhất; sự cố phần cứng hoặc đứt cáp tại các điểm nút này sẽ làm gián đoạn mạng.
+    \item \textbf{Chưa tăng cường bảo mật Layer 2 toàn diện:} Tầng Access chưa bật các cơ chế chống tấn công nội bộ như Port Security (chống MAC Flooding), DHCP Snooping (chống Rogue DHCP), Dynamic ARP Inspection (chống ARP Spoofing) và BPDU Guard.
+    \item \textbf{Giới hạn môi trường mô phỏng:} Số lượng thiết bị đầu cuối trong Packet Tracer mang tính đại diện, không phản ánh tải CPU/băng thông thực của 100--200 người dùng đồng thời; đồng thời chịu giới hạn kỹ thuật của trình mô phỏng đối với việc lưu SVI ACL trên Catalyst 3560.
+\end{enumerate}
+
+\section{Định hướng phát triển trong thực tế}
+
+\begin{itemize}
+    \item \textbf{Triển khai tường lửa chuyên dụng (NGFW) và vùng DMZ:} Bổ sung Cisco ASA hoặc Firepower NGFW tích hợp kiểm soát trạng thái phiên và hệ thống phòng chống xâm nhập IDS/IPS.
+    \item \textbf{Nâng cao tính sẵn sàng cao (HA \& Dual-ISP Failover):} Thiết kế cặp Core Switch dự phòng chạy HSRP/VRRP, gộp đường truyền uplink bằng EtherChannel (LACP) và kết nối hai đường truyền ISP độc lập kết hợp Floating Static Route cùng IP SLA.
+    \item \textbf{Bảo mật tầng Access (Layer 2 Hardening):} Kích hoạt Port Security, DHCP Snooping, DAI và khóa toàn bộ cổng vật lý chưa sử dụng.
+    \item \textbf{Giám sát tập trung và kết nối từ xa:} Tích hợp Syslog/SNMPv3/NetFlow phục vụ giám sát sự kiện an ninh và triển khai đường hầm IPsec/SSL VPN cho nhân sự làm việc từ xa.
+\end{itemize}
